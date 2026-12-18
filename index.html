@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>추억의 뽑기판</title>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#0e3883;
@@ -13,8 +13,9 @@
   --cream-header:#f5e4c3;
   --ink:#1e1820;
   --gold:#ffde2e;
-  --font-display:'Bagel Fat One','Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  --font-body:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  /* 귀엽고 또렷한 둥근 포인트 폰트 + 가독성 좋은 본문 고딕 */
+  --font-display:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  --font-ui:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   /* 둥근 따봉 아이콘 SVG Data URI */
   --thumb-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 31 C12 28 15 26 20 26 L23 26 C24 20 24 10 30 9 C35 8 36 14 35 20 L34 25 L48 25 C53 25 55 29 53 33 C55 36 55 40 52 43 C53 46 52 50 48 52 C49 55 46 57 42 57 L20 57 C14 57 11 53 11 47 L11 33 Z' fill='%23ffdf33' stroke='%231b171c' stroke-width='3.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M11 33 L21 33 L21 55 L15 55 C12 53 11 50 11 46 Z' fill='%23ffe96c' stroke='%231b171c' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M36 33 L52 33 M36 41 L51 41 M36 49 L48 49' stroke='%231b171c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M28 14 C30 13 31 15 30 21' fill='none' stroke='%23fff8bd' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M25 28 C29 28 31 32 30 37' fill='none' stroke='%23e8a313' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
@@ -25,7 +26,8 @@ body{
   padding:16px;
   min-height:100vh;
   background:#d7ecff;
-  font-family:var(--font-body);
+  font-family:var(--font-display);
+  font-weight:400;
   color:var(--navy);
   display:flex;
   justify-content:center;
@@ -41,7 +43,7 @@ button{cursor:pointer}
   width:100%;
   max-width:1210px;
   padding:16px 18px 22px;
-  border-radius:32px;
+  border-radius:30px;
   border:5px solid #13397f;
   background:
     radial-gradient(circle at 38% 12%, rgba(102,184,255,0.44) 0%, rgba(25,112,214,0) 54%),
@@ -77,7 +79,7 @@ button{cursor:pointer}
   padding:4px 4px 10px;
 }
 
-/* 둥근 통통 타이틀 */
+/* 귀엽고 또렷한 타이틀 */
 .title-wrap{
   text-align:center;
   display:flex;
@@ -91,19 +93,17 @@ button{cursor:pointer}
   flex-direction:row;
   align-items:center;
   justify-content:center;
-  transform:rotate(-3deg);
+  gap:4px;
+  transform:rotate(-2.5deg);
   margin:0 0 10px;
   user-select:none;
 }
 .title-svg{
-  height:clamp(66px,7.4vw,92px);
+  height:clamp(62px,7vw,86px);
   width:auto;
   display:block;
   overflow:visible;
   filter:drop-shadow(0 4px 6px rgba(9,25,68,0.28));
-}
-.title-svg-2{
-  margin-left:-10px;
 }
 
 .brand-sub{
@@ -115,10 +115,10 @@ button{cursor:pointer}
   color:#fff;
   border:3px solid #eaf4ff;
   border-radius:999px;
-  font-size:clamp(13.5px,1.45vw,17.5px);
-  letter-spacing:-0.1px;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(14px,1.45vw,18px);
+  letter-spacing:0.3px;
   white-space:nowrap;
   box-shadow:0 3px 0 #0a2559, 0 5px 12px rgba(0,0,0,0.22);
 }
@@ -148,16 +148,17 @@ button{cursor:pointer}
     0 2.5px 0 #0e2e69,
     0 4px 9px rgba(0,0,0,0.16);
   color:#231c24;
-  font-size:clamp(13.5px,1.42vw,18.5px);
-  line-height:1.15;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(14px,1.42vw,18.5px);
+  line-height:1.2;
   min-width:0;
 }
 .top-prize b{
   white-space:nowrap;
-  font-weight:normal;
+  font-weight:400;
   font-size:1.05em;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.2px;
 }
 .top-prize .tp-star-l,
 .top-prize .tp-star-r{
@@ -177,9 +178,7 @@ button{cursor:pointer}
   white-space:nowrap;
   flex:1;
   min-width:0;
-  letter-spacing:-0.2px;
-  -webkit-text-stroke:0.25px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.1px;
 }
 
 /* 등수별 통일 컬러 */
@@ -217,9 +216,10 @@ button{cursor:pointer}
     0 0 0 2.5px #0b265a,
     0 5px 12px rgba(8,29,71,0.34);
   color:#fff;
-  font-size:clamp(16px,2vw,26px);
-  -webkit-text-stroke:0.4px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(17px,2vw,26px);
+  letter-spacing:0.3px;
 }
 .stats>div{
   display:flex;
@@ -230,12 +230,13 @@ button{cursor:pointer}
 .stats>div+div{border-left:3px solid rgba(220,236,255,0.85)}
 .stats strong{
   font-family:var(--font-display);
-  font-weight:normal;
-  font-size:clamp(26px,3.2vw,42px);
+  font-weight:400;
+  font-size:clamp(28px,3.2vw,42px);
   line-height:1;
   color:var(--gold);
-  margin:0 3px 0 7px;
-  -webkit-text-stroke:2px #14224a;
+  margin:0 3px 0 6px;
+  letter-spacing:0.8px;
+  -webkit-text-stroke:1.2px #14224a;
   paint-order:stroke fill;
   text-shadow:0 3px 0 #0a204d;
   transform:translateY(-1px);
@@ -254,22 +255,21 @@ button{cursor:pointer}
   border-radius:999px;
   transition:background .15s ease;
 }
-.stat-total-btn:hover{
-  background:rgba(255,255,255,0.14);
-}
+.stat-total-btn:hover{background:rgba(255,255,255,0.14)}
 .stat-edit-badge{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   margin-left:6px;
-  padding:2px 8px;
+  padding:3px 9px;
   border-radius:999px;
   background:rgba(255,255,255,0.2);
   border:1.5px solid rgba(255,255,255,0.55);
   color:#fff;
-  font-size:12px;
-  line-height:1.2;
-  -webkit-text-stroke:0;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:11.5px;
+  line-height:1.1;
   letter-spacing:0;
 }
 
@@ -331,15 +331,14 @@ button{cursor:pointer}
 .cell:disabled{cursor:default}
 .cell.opened::before{display:none}
 .cell.opened{
-  font-family:var(--font-body);
-  font-size:clamp(9px,1.05vw,14px);
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:clamp(9px,1.02vw,13px);
   line-height:1;
   letter-spacing:-0.4px;
-  -webkit-text-stroke:0.25px currentColor;
-  paint-order:stroke fill;
 }
 .grid.is-dense .cell{border-radius:5px}
-.grid.is-dense .cell.opened{font-size:clamp(7.5px,0.8vw,11px)}
+.grid.is-dense .cell.opened{font-size:clamp(7.5px,0.78vw,10.5px)}
 .cell.opened.prize{
   background:linear-gradient(180deg,#ffed94,#ffc93d);
   color:#a82a1e;
@@ -379,9 +378,10 @@ button{cursor:pointer}
   background:var(--cream-header);
   border-bottom:2.5px solid #d5bfa0;
   color:#1c2544;
-  font-size:19.5px;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:20px;
+  letter-spacing:0.2px;
 }
 .panel-head svg{width:22px;height:22px;flex-shrink:0}
 
@@ -391,9 +391,10 @@ button{cursor:pointer}
   border:0;
   background:var(--cream-header);
   color:#1c2544;
-  font-size:19.5px;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:20px;
+  letter-spacing:0.2px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -413,8 +414,9 @@ button{cursor:pointer}
   background:#fff8eb;
   border:2px solid #1e3d7a;
   color:#173d82;
-  font-size:13px;
-  -webkit-text-stroke:0.15px currentColor;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:12px;
 }
 .st-arrow{display:inline-block;font-size:10px;transition:transform .2s ease}
 .settings-toggle-btn.is-collapsed .st-arrow{transform:rotate(-180deg)}
@@ -430,10 +432,12 @@ button{cursor:pointer}
 .description{
   text-align:center;
   color:#343f5e;
-  font-size:14px;
-  line-height:1.42;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:13px;
+  line-height:1.48;
   margin:0 0 10px;
-  -webkit-text-stroke:0.15px currentColor;
+  letter-spacing:-0.2px;
 }
 
 /* 전체 칸 수 수정 박스 */
@@ -451,22 +455,25 @@ button{cursor:pointer}
   gap:8px;
 }
 .total-setting-label{
-  font-size:15px;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:16px;
   color:#1c2544;
   white-space:nowrap;
-  -webkit-text-stroke:0.25px currentColor;
 }
 .total-input-box{
   display:flex;
   align-items:center;
   gap:3px;
   height:36px;
-  width:104px;
+  width:106px;
   padding:0 9px 0 6px;
   border:2px solid #353042;
   border-radius:12px;
   background:#fff;
-  font-size:14px;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:13px;
   color:#423c4e;
 }
 .total-input{
@@ -476,7 +483,9 @@ button{cursor:pointer}
   background:transparent;
   color:#1c2544;
   text-align:right;
-  font-size:16px;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:15px;
   padding:0;
   -moz-appearance:textfield;
 }
@@ -499,8 +508,10 @@ button{cursor:pointer}
   border:2px solid #2b4e8d;
   background:#fffaf0;
   color:#1d3f7d;
-  font-size:13.5px;
-  line-height:1.1;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:12.5px;
+  line-height:1.15;
   transition:transform .08s, background .15s, color .15s;
 }
 .preset-btn:hover{background:#e4f0ff}
@@ -515,7 +526,7 @@ button{cursor:pointer}
 .editor-list{display:flex;flex-direction:column;gap:7px}
 .editor-row{
   display:grid;
-  grid-template-columns:46px minmax(0,1fr) 58px;
+  grid-template-columns:46px minmax(0,1fr) 60px;
   gap:6px;
   align-items:center;
 }
@@ -525,9 +536,10 @@ button{cursor:pointer}
   height:36px;
   border-radius:11px;
   border:2px solid transparent;
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:17px;
-  -webkit-text-stroke:0.25px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.2px;
 }
 .name-input{
   width:100%;
@@ -538,7 +550,9 @@ button{cursor:pointer}
   border-radius:12px;
   background:#fff;
   color:#231f2a;
-  font-size:15.5px;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:14px;
   box-shadow:inset 0 2px 0 rgba(0,0,0,0.04);
 }
 .count-box{
@@ -550,7 +564,9 @@ button{cursor:pointer}
   border:2px solid #353042;
   border-radius:12px;
   background:#fffdf8;
-  font-size:13px;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:12px;
   color:#423c4e;
 }
 .count-input{
@@ -560,7 +576,9 @@ button{cursor:pointer}
   background:transparent;
   color:#1c2544;
   text-align:right;
-  font-size:14.5px;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:14px;
   padding:0;
   -moz-appearance:textfield;
 }
@@ -576,10 +594,12 @@ button{cursor:pointer}
 
 .editor-col-head{
   display:grid;
-  grid-template-columns:46px minmax(0,1fr) 58px;
+  grid-template-columns:46px minmax(0,1fr) 60px;
   gap:6px;
   margin-bottom:4px;
-  font-size:12px;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:11.5px;
   color:#6c6252;
   text-align:center;
 }
@@ -588,12 +608,14 @@ button{cursor:pointer}
   padding:6px 10px;
   border-radius:14px;
   background:#f4e8d2;
-  font-size:13px;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:12.5px;
   color:#313d63;
   text-align:center;
 }
-.count-summary strong{color:#c93529;font-weight:normal}
-.count-summary.is-over{background:#ffd9d5;color:#a81c12}
+.count-summary strong{color:#c93529;font-weight:700}
+.count-summary.is-over{background:#ffd9d5;color:#a81c12;font-weight:700}
 
 .apply-btn{
   width:100%;
@@ -603,10 +625,11 @@ button{cursor:pointer}
   border-radius:18px;
   background:linear-gradient(180deg,#6458e2 0%,#3935a8 100%);
   color:#fff;
-  font-size:17.5px;
-  line-height:1.25;
-  -webkit-text-stroke:0.25px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:18px;
+  line-height:1.28;
+  letter-spacing:0.3px;
   box-shadow:0 4px 0 #181a57, inset 0 2px 0 rgba(255,255,255,0.38);
   transition:transform .08s, filter .12s;
 }
@@ -622,26 +645,40 @@ button{cursor:pointer}
 }
 .history-row{
   display:grid;
-  grid-template-columns:50px 44px minmax(0,1fr);
+  grid-template-columns:52px 46px minmax(0,1fr);
   gap:7px;
   align-items:center;
-  padding:2px 2px 6px;
+  padding:3px 2px 6px;
   border-bottom:1.5px dashed #e3d3b8;
-  font-size:15.5px;
   color:#25212d;
 }
 .history-row:last-child{border-bottom:0;padding-bottom:2px}
-.history-no{text-align:right;color:#2e334a;font-size:15px}
+.history-no{
+  text-align:right;
+  color:#3c435a;
+  font-family:var(--font-ui);
+  font-weight:700;
+  font-size:13px;
+}
 .history-rank{
   display:grid;
   place-items:center;
-  height:26px;
-  border-radius:9px;
+  height:25px;
+  border-radius:8px;
   border:1.5px solid transparent;
-  font-size:14px;
-  -webkit-text-stroke:0.15px currentColor;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:13.5px;
+  letter-spacing:0.2px;
 }
-.history-product{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.history-product{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:14px;
+}
 .more-btn{
   display:block;
   width:100%;
@@ -650,13 +687,21 @@ button{cursor:pointer}
   border-radius:999px;
   background:transparent;
   color:#1a3673;
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:15.5px;
   padding:6px 0;
-  -webkit-text-stroke:0.2px currentColor;
   transition:background .15s;
 }
 .more-btn:hover{background:#f2e4ca}
-.empty{text-align:center;color:#7e7567;font-size:14px;padding:28px 8px}
+.empty{
+  text-align:center;
+  color:#7e7567;
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:13px;
+  padding:28px 8px;
+}
 
 /* 하단 둥근 알약 버튼 */
 .bottom{
@@ -678,9 +723,10 @@ button{cursor:pointer}
   border:4px solid #fff;
   outline:3.5px solid #13397f;
   color:#fff;
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:24px;
-  -webkit-text-stroke:0.45px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.5px;
   text-shadow:0 2px 0 rgba(0,0,0,0.28);
   box-shadow:0 6px 0 #0d2b66, 0 9px 18px rgba(9,28,69,0.34), inset 0 2.5px 0 rgba(255,255,255,0.42);
   transition:transform .1s, filter .12s;
@@ -717,7 +763,7 @@ button{cursor:pointer}
   position:relative;
   width:min(560px,94vw);
   padding:10px;
-  border-radius:34px;
+  border-radius:32px;
   background:var(--rc-frame);
   border:4px solid #231a18;
   box-shadow:0 16px 40px rgba(6,20,52,0.48);
@@ -726,7 +772,7 @@ button{cursor:pointer}
 
 .result-inner{
   position:relative;
-  border-radius:25px;
+  border-radius:24px;
   padding:56px 26px 22px;
   background:var(--rc-bg);
   border:4.5px solid #fffdf5;
@@ -784,30 +830,32 @@ button{cursor:pointer}
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:8px;
   white-space:nowrap;
   line-height:1;
 }
 .result-rank-svg{
-  height:clamp(60px,11.5vw,92px);
+  height:clamp(60px,11vw,90px);
   width:auto;
   display:block;
   overflow:visible;
 }
 .result-rank-label{
-  font-family:var(--font-body);
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:clamp(36px,6.8vw,54px);
   color:#231b1f;
-  -webkit-text-stroke:1.2px currentColor;
-  paint-order:stroke fill;
-  transform:translateY(3px);
+  letter-spacing:0.5px;
+  transform:translateY(2px);
 }
 .result-card.is-lose .result-rank-label{
   font-family:var(--font-display);
+  font-weight:400;
   font-size:clamp(46px,8.8vw,68px);
   color:var(--rc-num);
-  -webkit-text-stroke:4px #201822;
+  -webkit-text-stroke:3px #201822;
   paint-order:stroke fill;
+  text-shadow:0 3px 0 rgba(0,0,0,0.2);
   transform:translateY(0);
 }
 
@@ -819,10 +867,11 @@ button{cursor:pointer}
   background:var(--rc-badge-bg);
   border:3px solid var(--rc-badge-border);
   color:#231d21;
-  font-size:clamp(22px,4.3vw,30px);
-  line-height:1.15;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(22px,4.2vw,30px);
+  line-height:1.18;
+  letter-spacing:0.3px;
   overflow-wrap:anywhere;
   box-shadow:inset 0 2px 0 rgba(255,255,255,0.55);
 }
@@ -833,10 +882,11 @@ button{cursor:pointer}
   justify-content:center;
   gap:12px;
   margin:14px 0 13px;
-  font-size:clamp(21px,3.9vw,28px);
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:clamp(21px,3.8vw,28px);
   color:#231d21;
-  -webkit-text-stroke:0.35px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.3px;
 }
 .msg-star{width:28px;height:28px;flex-shrink:0}
 
@@ -847,11 +897,10 @@ button{cursor:pointer}
   border:3.5px solid #16243d;
   background:var(--rc-btn-bg);
   color:#fff;
-  font-family:var(--font-body);
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:27px;
   letter-spacing:1px;
-  -webkit-text-stroke:0.6px currentColor;
-  paint-order:stroke fill;
   text-shadow:0 2px 0 rgba(10,36,78,0.45);
   box-shadow:0 4px 0 rgba(12,34,72,0.34), inset 0 2.5px 0 rgba(255,255,255,0.38);
   transition:transform .08s, filter .12s;
@@ -904,16 +953,17 @@ button{cursor:pointer}
   padding:20px;
   background:var(--cream);
   border:5px solid #d5a242;
-  border-radius:28px;
+  border-radius:26px;
   box-shadow:0 16px 40px rgba(0,0,0,0.45);
 }
 .history-box h2{
   text-align:center;
   margin:0 0 14px;
   color:#14387d;
+  font-family:var(--font-display);
+  font-weight:400;
   font-size:26px;
-  -webkit-text-stroke:0.45px currentColor;
-  paint-order:stroke fill;
+  letter-spacing:0.3px;
 }
 .full-history{
   flex:1;
@@ -924,7 +974,13 @@ button{cursor:pointer}
   padding-right:4px;
 }
 .full-history .history-row{grid-template-columns:54px 48px minmax(0,1fr) auto}
-.history-time{font-size:12px;color:#796f62;white-space:nowrap}
+.history-time{
+  font-family:var(--font-ui);
+  font-weight:500;
+  font-size:11.5px;
+  color:#796f62;
+  white-space:nowrap;
+}
 .close-history-btn{
   margin-top:15px;
   width:100%;
@@ -933,8 +989,10 @@ button{cursor:pointer}
   border:3px solid #13397f;
   background:linear-gradient(180deg,#3492f2,#1c5ec2);
   color:#fff;
-  font-size:19px;
-  -webkit-text-stroke:0.35px currentColor;
+  font-family:var(--font-display);
+  font-weight:400;
+  font-size:20px;
+  letter-spacing:0.4px;
   box-shadow:0 4px 0 #0f2f6a, inset 0 2px 0 rgba(255,255,255,0.35);
 }
 
@@ -954,26 +1012,26 @@ button{cursor:pointer}
 /* 모바일 반응형 */
 @media(max-width:640px){
   body{padding:6px}
-  .poster{padding:12px 9px 18px;border-width:4px;border-radius:24px}
+  .poster{padding:12px 9px 18px;border-width:4px;border-radius:22px}
   .header{text-align:center;gap:6px;min-height:auto}
-  .title-svg{height:clamp(42px,13vw,56px)}
-  .title-svg-2{margin-left:-8px}
-  .brand-sub{font-size:13px;padding:6px 15px}
+  .brand-title{gap:2px}
+  .title-svg{height:clamp(42px,12.5vw,56px)}
+  .brand-sub{font-size:13.5px;padding:6px 15px}
   .top-prizes{gap:6px}
   .prize-col{gap:6px}
-  .top-prize{padding:5px 9px;font-size:12.5px;border-width:2.5px;gap:4px}
+  .top-prize{padding:5px 9px;font-size:13px;border-width:2.5px;gap:4px}
   .top-prize .tp-star-l,.top-prize .tp-star-r{width:12px;height:12px}
-  .stats{padding:8px 4px;margin:6px 0 10px;border-width:3px;font-size:13.5px}
-  .stats strong{font-size:clamp(20px,6vw,24px);margin:0 2px 0 4px}
+  .stats{padding:8px 4px;margin:6px 0 10px;border-width:3px;font-size:14px}
+  .stats strong{font-size:clamp(21px,6vw,25px);margin:0 2px 0 4px}
   .stat-total-btn{padding:2px 6px}
   .stat-edit-badge{display:none}
   .grid{grid-template-columns:repeat(var(--cols-mobile,10),minmax(0,1fr));gap:2.5px;padding:4px;border-radius:14px}
   .cell{border-radius:6px}
-  .cell.opened{font-size:11.5px}
+  .cell.opened{font-size:11px}
   .sidebar{grid-template-columns:1fr}
   .panel{border-radius:20px}
   .bottom{gap:12px;margin-top:15px}
-  .pill-btn{min-width:0;flex:1;padding:11px 10px;font-size:17.5px;gap:6px;border-width:3px}
+  .pill-btn{min-width:0;flex:1;padding:11px 10px;font-size:18px;gap:6px;border-width:3px}
   .pill-btn svg{width:20px;height:20px}
   .corner-star{display:none}
   .result-card{border-radius:26px;padding:8px}
@@ -1008,15 +1066,15 @@ button{cursor:pointer}
   <header class="header">
     <div class="title-wrap">
       <h1 class="brand-title" aria-label="추억의 뽑기판">
-        <svg class="title-svg title-svg-1" viewBox="0 0 244 96" aria-hidden="true">
-          <text x="123" y="75" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#16295c" stroke="#16295c" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">추억의</text>
-          <text x="121" y="71" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#a8281c" stroke="#231823" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">추억의</text>
-          <text x="120" y="68" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#ff5d47" stroke="#231823" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">추억의</text>
+        <svg class="title-svg" viewBox="0 0 236 92" aria-hidden="true">
+          <text x="119" y="72" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#16295c" stroke="#16295c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">추억의</text>
+          <text x="118" y="69" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#a8281c" stroke="#231823" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">추억의</text>
+          <text x="117" y="66" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#ff5d47" stroke="#231823" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">추억의</text>
         </svg>
-        <svg class="title-svg title-svg-2" viewBox="0 0 244 96" aria-hidden="true">
-          <text x="123" y="75" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#16295c" stroke="#16295c" stroke-width="14" stroke-linejoin="round" stroke-linecap="round">뽑기판</text>
-          <text x="121" y="71" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#a8560d" stroke="#231823" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">뽑기판</text>
-          <text x="120" y="68" text-anchor="middle" font-family="'Bagel Fat One','Jua',sans-serif" font-size="68" letter-spacing="-2" fill="#ffde2e" stroke="#231823" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">뽑기판</text>
+        <svg class="title-svg" viewBox="0 0 236 92" aria-hidden="true">
+          <text x="119" y="72" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#16295c" stroke="#16295c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">뽑기판</text>
+          <text x="118" y="69" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#a8560d" stroke="#231823" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">뽑기판</text>
+          <text x="117" y="66" text-anchor="middle" font-family="'Jua','Apple SD Gothic Neo',sans-serif" font-size="66" letter-spacing="1" fill="#ffde2e" stroke="#231823" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" paint-order="stroke fill">뽑기판</text>
         </svg>
       </h1>
       <div class="brand-sub">두근두근! 행운의 주인공은?</div>
@@ -1165,15 +1223,15 @@ button{cursor:pointer}
           <path id="ribbonFoldRight" d="M 386 71 L 394 87 L 376 85 Z" fill="#a83660" stroke="#22191d" stroke-width="3.2" stroke-linejoin="round"/>
           <path id="ribbonBody" d="M 62 27 Q 230 -10 398 27 L 388 92 Q 230 55 72 92 Z" fill="#f576a3" stroke="#22191d" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
           <text
-            font-family="'Bagel Fat One','Jua',sans-serif"
-            font-size="45"
+            font-family="'Jua','Apple SD Gothic Neo',sans-serif"
+            font-size="43"
             fill="#ffffff"
             stroke="#22191d"
-            stroke-width="9"
+            stroke-width="6.5"
             stroke-linejoin="round"
             stroke-linecap="round"
             paint-order="stroke fill"
-            letter-spacing="1"
+            letter-spacing="1.2"
           >
             <textPath id="ribbonText" href="#ribbonArc" startOffset="50%" text-anchor="middle">축하합니다!</textPath>
           </text>
@@ -1438,40 +1496,40 @@ const LOSE_ICON_SVG = `
   </g>
 </svg>`;
 
-/* 팝업 등수 텍스트용 둥근 SVG 생성 */
+/* 팝업 등수 텍스트용 깔끔하고 둥근 SVG 생성 */
 function buildRankSvg(text, fillColor, isLose) {
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  const vbW = isLose ? 116 : 184;
+  const vbW = isLose ? 98 : 138;
   const cx = vbW / 2;
   svg.setAttribute('class', 'result-rank-svg');
-  svg.setAttribute('viewBox', `0 0 ${vbW} 104`);
+  svg.setAttribute('viewBox', `0 0 ${vbW} 100`);
   svg.setAttribute('aria-hidden', 'true');
 
   const shadow = document.createElementNS(ns, 'text');
   shadow.setAttribute('x', String(cx));
-  shadow.setAttribute('y', '80');
+  shadow.setAttribute('y', '76');
   shadow.setAttribute('text-anchor', 'middle');
-  shadow.setAttribute('font-family', "'Bagel Fat One','Jua',sans-serif");
-  shadow.setAttribute('font-size', isLose ? '78' : '74');
-  shadow.setAttribute('letter-spacing', '-2');
+  shadow.setAttribute('font-family', "'Jua','Apple SD Gothic Neo',sans-serif");
+  shadow.setAttribute('font-size', isLose ? '76' : '72');
+  shadow.setAttribute('letter-spacing', '1');
   shadow.setAttribute('fill', '#201822');
   shadow.setAttribute('stroke', '#201822');
-  shadow.setAttribute('stroke-width', '14');
+  shadow.setAttribute('stroke-width', '10');
   shadow.setAttribute('stroke-linejoin', 'round');
   shadow.setAttribute('stroke-linecap', 'round');
   shadow.textContent = text;
 
   const front = document.createElementNS(ns, 'text');
   front.setAttribute('x', String(cx));
-  front.setAttribute('y', '76');
+  front.setAttribute('y', '72');
   front.setAttribute('text-anchor', 'middle');
-  front.setAttribute('font-family', "'Bagel Fat One','Jua',sans-serif");
-  front.setAttribute('font-size', isLose ? '78' : '74');
-  front.setAttribute('letter-spacing', '-2');
+  front.setAttribute('font-family', "'Jua','Apple SD Gothic Neo',sans-serif");
+  front.setAttribute('font-size', isLose ? '76' : '72');
+  front.setAttribute('letter-spacing', '1');
   front.setAttribute('fill', fillColor);
   front.setAttribute('stroke', '#201822');
-  front.setAttribute('stroke-width', '13');
+  front.setAttribute('stroke-width', '9');
   front.setAttribute('stroke-linejoin', 'round');
   front.setAttribute('stroke-linecap', 'round');
   front.setAttribute('paint-order', 'stroke fill');
