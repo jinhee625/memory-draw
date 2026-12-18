@@ -16,8 +16,8 @@
   /* 귀엽고 또렷한 둥근 포인트 폰트 + 가독성 좋은 본문 고딕 */
   --font-display:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   --font-ui:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
-  /* 둥근 따봉 아이콘 SVG Data URI */
-  --thumb-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 31 C12 28 15 26 20 26 L23 26 C24 20 24 10 30 9 C35 8 36 14 35 20 L34 25 L48 25 C53 25 55 29 53 33 C55 36 55 40 52 43 C53 46 52 50 48 52 C49 55 46 57 42 57 L20 57 C14 57 11 53 11 47 L11 33 Z' fill='%23ffdf33' stroke='%231b171c' stroke-width='3.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M11 33 L21 33 L21 55 L15 55 C12 53 11 50 11 46 Z' fill='%23ffe96c' stroke='%231b171c' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M36 33 L52 33 M36 41 L51 41 M36 49 L48 49' stroke='%231b171c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M28 14 C30 13 31 15 30 21' fill='none' stroke='%23fff8bd' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M25 28 C29 28 31 32 30 37' fill='none' stroke='%23e8a313' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* 따봉 아이콘 SVG Data URI (손목 선·음영 제거, 손가락 구분선만 유지) */
+  --thumb-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M11 34 C11 28 15 26 20 26 L23 26 C23.5 19 24.5 9 30.5 9 C35.5 9 36 15 35 21 L34 25 L48 25 C53 25 54.5 29 52 33 C54.5 35 54 39 51 41 C53.5 43 52.5 47 49.5 49 C51.5 52 49 57 44 57 L20 57 C14 57 11 53 11 47 Z' fill='%23ffdf33' stroke='%231b171c' stroke-width='3.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M36 33 L51.5 33 M36 41 L50.5 41 M36 49 L49 49' fill='none' stroke='%231b171c' stroke-width='3.1' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
 *{box-sizing:border-box}
@@ -106,21 +106,25 @@ button{cursor:pointer}
   filter:drop-shadow(0 4px 6px rgba(9,25,68,0.28));
 }
 
+/* 서브 배지 (등수·상품명 배지와 동일한 하얀 배경·검정 글씨·파란 테두리) */
 .brand-sub{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   padding:7px 20px;
-  background:#113d8a;
-  color:#fff;
-  border:3px solid #eaf4ff;
+  background:#fffaf0;
+  color:#1e1820;
+  border:3px solid #163a7d;
   border-radius:999px;
   font-family:var(--font-display);
   font-weight:400;
   font-size:clamp(14px,1.45vw,18px);
   letter-spacing:0.3px;
   white-space:nowrap;
-  box-shadow:0 3px 0 #0a2559, 0 5px 12px rgba(0,0,0,0.22);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.8),
+    0 2.5px 0 #0e2e69,
+    0 4px 9px rgba(0,0,0,0.16);
 }
 
 /* 상단 2열 등수별 상품 배지 */
@@ -241,7 +245,7 @@ button{cursor:pointer}
   text-shadow:0 3px 0 #0a204d;
   transform:translateY(-1px);
 }
-/* 전체 칸 수 클릭 시 설정 패널 열기 */
+/* 전체 칸 수 클릭 시 설정 패널 열기 (수정 라벨 없이 클릭 기능 유지) */
 .stat-total-btn{
   border:0;
   background:transparent;
@@ -251,27 +255,11 @@ button{cursor:pointer}
   align-items:center;
   justify-content:center;
   gap:4px;
-  padding:2px 14px;
+  padding:2px 10px;
   border-radius:999px;
   transition:background .15s ease;
 }
 .stat-total-btn:hover{background:rgba(255,255,255,0.14)}
-.stat-edit-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  margin-left:6px;
-  padding:3px 9px;
-  border-radius:999px;
-  background:rgba(255,255,255,0.2);
-  border:1.5px solid rgba(255,255,255,0.55);
-  color:#fff;
-  font-family:var(--font-ui);
-  font-weight:700;
-  font-size:11.5px;
-  line-height:1.1;
-  letter-spacing:0;
-}
 
 /* 메인 영역 (격자 + 오른쪽 패널) */
 .main{
@@ -1016,7 +1004,7 @@ button{cursor:pointer}
   .header{text-align:center;gap:6px;min-height:auto}
   .brand-title{gap:2px}
   .title-svg{height:clamp(42px,12.5vw,56px)}
-  .brand-sub{font-size:13.5px;padding:6px 15px}
+  .brand-sub{font-size:13.5px;padding:6px 15px;border-width:2.5px}
   .top-prizes{gap:6px}
   .prize-col{gap:6px}
   .top-prize{padding:5px 9px;font-size:13px;border-width:2.5px;gap:4px}
@@ -1024,7 +1012,6 @@ button{cursor:pointer}
   .stats{padding:8px 4px;margin:6px 0 10px;border-width:3px;font-size:14px}
   .stats strong{font-size:clamp(21px,6vw,25px);margin:0 2px 0 4px}
   .stat-total-btn{padding:2px 6px}
-  .stat-edit-badge{display:none}
   .grid{grid-template-columns:repeat(var(--cols-mobile,10),minmax(0,1fr));gap:2.5px;padding:4px;border-radius:14px}
   .cell{border-radius:6px}
   .cell.opened{font-size:11px}
@@ -1088,7 +1075,6 @@ button{cursor:pointer}
     <div>
       <button type="button" class="stat-total-btn" id="totalStatBtn" title="클릭해서 전체 칸 수 수정">
         <span>전체</span><strong id="total">300</strong><span>칸</span>
-        <span class="stat-edit-badge">수정</span>
       </button>
     </div>
     <div>남은 칸 <strong id="remaining">300</strong>칸</div>
@@ -1463,7 +1449,7 @@ const RANK_THEMES = {
   }
 };
 
-/* 큰 따봉 SVG (당첨) */
+/* 큰 따봉 SVG (당첨 팝업) */
 const WIN_ICON_SVG = `
 <svg viewBox="0 0 148 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <line x1="24" y1="22" x2="39" y2="41" stroke="#f59819" stroke-width="6.8" stroke-linecap="round"/>
@@ -1479,7 +1465,7 @@ const WIN_ICON_SVG = `
   <path d="M77 24 C81 22 83 25 81 32" fill="none" stroke="#fff8bd" stroke-width="3.6" stroke-linecap="round"/>
 </svg>`;
 
-/* 아쉬운 손 SVG (꽝) */
+/* 아쉬운 손 SVG (꽝 팝업) */
 const LOSE_ICON_SVG = `
 <svg viewBox="0 0 148 136" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <path d="M120 74 C127 85 129 93 120 98 C111 93 113 85 120 74 Z" fill="#8fb6e8" stroke="#2c3d59" stroke-width="3.2" stroke-linejoin="round"/>
@@ -1666,7 +1652,7 @@ $('totalStatBtn').addEventListener('click', () => {
   }, 160);
 });
 
-/* 상단 2열 당첨 상품 배지 */
+/* 상단 2열 당첨 상품 배지 (등수 텍스트와 양쪽 별 모두 같은 색상으로 통일) */
 function renderTop() {
   const box = $('topPrizes');
   box.innerHTML = '';
@@ -1677,20 +1663,21 @@ function renderTop() {
   rightCol.className = 'prize-col';
 
   RANKS.forEach((rank, i) => {
+    const colorClass = `rk-${i + 1}`;
     const pill = document.createElement('div');
     pill.className = 'top-prize';
 
     const rk = document.createElement('b');
-    rk.className = `rk-${i + 1}`;
+    rk.className = colorClass;
     rk.textContent = rank;
 
-    const starL = createRoundedStarSvg(`rk-${i + 1}`, 'tp-star-l');
+    const starL = createRoundedStarSvg(colorClass, 'tp-star-l');
 
     const name = document.createElement('span');
     name.className = 'tp-name';
     name.textContent = products[i];
 
-    const starR = createRoundedStarSvg(i % 2 === 0 ? 'rk-1' : 'rk-2', 'tp-star-r');
+    const starR = createRoundedStarSvg(colorClass, 'tp-star-r');
 
     pill.append(rk, starL, name, starR);
 
