@@ -52,7 +52,7 @@ button{cursor:pointer}
   overflow:hidden;
 }
 
-/* 하단 모서리 장식 별 (사진 동일 5각 별) */
+/* 하단 모서리 장식 별 */
 .corner-star{
   position:absolute;
   pointer-events:none;
@@ -63,31 +63,42 @@ button{cursor:pointer}
 .cs-br-sm{right:92px;bottom:28px;width:26px;height:26px}
 .cs-br-big{right:26px;bottom:14px;width:46px;height:46px}
 
-/* 상단 헤더 */
+/* 상단 헤더 (캐릭터 이미지 유무에 따라 자동 정렬) */
 .header{
   position:relative;
   z-index:2;
   display:grid;
-  grid-template-columns:280px minmax(220px,1fr) minmax(300px,425px);
-  gap:10px;
+  grid-template-columns:265px minmax(220px,1fr) minmax(300px,425px);
+  gap:12px;
   align-items:center;
-  min-height:158px;
-  padding:2px 4px 8px;
+  min-height:152px;
+  padding:4px 6px 8px;
+}
+.header.no-char{
+  grid-template-columns:minmax(260px,1fr) minmax(320px,470px);
+  gap:18px;
 }
 
-/* 캐릭터 영역 */
+/* 업로드한 원본 캐릭터 이미지 영역 */
 .characters{
   width:100%;
   display:flex;
-  align-items:flex-end;
+  align-items:center;
   justify-content:center;
 }
-.characters svg{
+.characters[hidden]{
+  display:none;
+}
+.characters img{
   width:100%;
-  max-width:280px;
+  max-width:265px;
+  max-height:165px;
   height:auto;
+  object-fit:contain;
   display:block;
-  filter:drop-shadow(0 4px 4px rgba(10,33,82,0.28));
+  border-radius:14px;
+  border:1.5px solid rgba(15,52,118,0.45);
+  box-shadow:0 4px 10px rgba(9,28,68,0.28);
 }
 
 /* 타이틀 */
@@ -104,7 +115,7 @@ button{cursor:pointer}
   line-height:0.95;
   letter-spacing:-2px;
   transform:rotate(-4deg);
-  margin-bottom:8px;
+  margin:0 0 10px;
   user-select:none;
 }
 .title-line1{
@@ -129,6 +140,16 @@ button{cursor:pointer}
     3px 4px 0 #a85c10,
     5px 7px 0 #16295c,
     0 9px 14px rgba(9,25,68,0.35);
+}
+.header.no-char .title-line1{
+  display:inline-block;
+  margin-right:10px;
+  font-size:clamp(44px,5vw,66px);
+}
+.header.no-char .title-line2{
+  display:inline-block;
+  margin-top:0;
+  font-size:clamp(44px,5vw,66px);
 }
 .brand-sub{
   display:inline-flex;
@@ -254,7 +275,6 @@ button{cursor:pointer}
   align-items:start;
 }
 
-/* 격자 래퍼 (당첨 팝업 기준 영역) */
 .board-wrap{
   position:relative;
   min-width:0;
@@ -304,12 +324,8 @@ button{cursor:pointer}
 .cell:active:not(:disabled){
   transform:scale(0.98);
 }
-.cell:disabled{
-  cursor:default;
-}
-.cell.opened::before{
-  display:none;
-}
+.cell:disabled{cursor:default}
+.cell.opened::before{display:none}
 .cell.opened{
   font-size:clamp(8px,0.95vw,13px);
   font-weight:bold;
@@ -342,8 +358,6 @@ button{cursor:pointer}
   overflow:hidden;
   box-shadow:0 4px 0 rgba(12,41,94,0.3), 0 6px 14px rgba(10,30,70,0.2);
 }
-
-/* 패널 헤더 */
 .panel-head{
   display:flex;
   align-items:center;
@@ -377,17 +391,9 @@ button{cursor:pointer}
   border-bottom:2.5px solid #d5bfa0;
   transition:background .15s;
 }
-.settings-toggle-btn:hover{
-  background:#f0dbb3;
-}
-.settings-toggle-btn.is-collapsed{
-  border-bottom-color:transparent;
-}
-.st-left{
-  display:flex;
-  align-items:center;
-  gap:6px;
-}
+.settings-toggle-btn:hover{background:#f0dbb3}
+.settings-toggle-btn.is-collapsed{border-bottom-color:transparent}
+.st-left{display:flex;align-items:center;gap:6px}
 .st-badge{
   display:inline-flex;
   align-items:center;
@@ -404,9 +410,7 @@ button{cursor:pointer}
   font-size:10px;
   transition:transform .2s ease;
 }
-.settings-toggle-btn.is-collapsed .st-arrow{
-  transform:rotate(-180deg);
-}
+.settings-toggle-btn.is-collapsed .st-arrow{transform:rotate(-180deg)}
 
 /* 부드러운 접기/펼치기 */
 .settings-collapse{
@@ -414,15 +418,9 @@ button{cursor:pointer}
   grid-template-rows:1fr;
   transition:grid-template-rows .24s ease;
 }
-.settings-collapse.is-collapsed{
-  grid-template-rows:0fr;
-}
-.settings-inner{
-  overflow:hidden;
-}
-.panel-body{
-  padding:10px;
-}
+.settings-collapse.is-collapsed{grid-template-rows:0fr}
+.settings-inner{overflow:hidden}
+.panel-body{padding:10px}
 .description{
   text-align:center;
   color:#343f5e;
@@ -488,9 +486,7 @@ button{cursor:pointer}
 }
 .count-input:focus{outline:none}
 .count-input::-webkit-inner-spin-button,
-.count-input::-webkit-outer-spin-button{
-  opacity:1;
-}
+.count-input::-webkit-outer-spin-button{opacity:1}
 .name-input:focus,
 .count-box:focus-within{
   outline:none;
@@ -538,6 +534,50 @@ button{cursor:pointer}
 }
 .apply-btn:hover{filter:brightness(1.1)}
 .apply-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #181a57}
+
+/* 캐릭터 원본 이미지 넣기 / 빼기 영역 */
+.char-setting{
+  margin-top:10px;
+  padding-top:9px;
+  border-top:1.5px dashed #d5bfa0;
+}
+.char-setting-label{
+  font-size:12px;
+  color:#564f46;
+  text-align:center;
+  margin-bottom:6px;
+}
+.char-setting-btns{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:6px;
+}
+.char-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:13px;
+  border:1.8px solid #183570;
+  cursor:pointer;
+  transition:filter .12s;
+}
+.char-btn.upload{
+  background:#2873d4;
+  color:#fff;
+  box-shadow:0 2px 0 #113470;
+}
+.char-btn.remove{
+  background:#f4e8d2;
+  color:#4f4338;
+  border-color:#b8a283;
+}
+.char-btn.remove:disabled{
+  opacity:0.45;
+  cursor:default;
+}
+.char-btn:hover:not(:disabled){filter:brightness(1.08)}
 
 /* 최근 추첨 기록 */
 .history-list{
@@ -619,23 +659,13 @@ button{cursor:pointer}
   box-shadow:0 5px 0 #0d2b66, 0 8px 16px rgba(9,28,69,0.34), inset 0 2px 0 rgba(255,255,255,0.42);
   transition:transform .08s, filter .12s;
 }
-.pill-btn svg{
-  width:24px;
-  height:24px;
-  flex-shrink:0;
-}
-.pill-btn.blue{
-  background:linear-gradient(180deg,#308ced 0%,#1658b9 100%);
-}
-.pill-btn.red{
-  background:linear-gradient(180deg,#f6634b 0%,#d73322 100%);
-}
+.pill-btn svg{width:24px;height:24px;flex-shrink:0}
+.pill-btn.blue{background:linear-gradient(180deg,#308ced 0%,#1658b9 100%)}
+.pill-btn.red{background:linear-gradient(180deg,#f6634b 0%,#d73322 100%)}
 .pill-btn:hover{filter:brightness(1.08)}
 .pill-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0d2b66}
 
-/* ======================================
-   당첨 결과 팝업 (사진 가운데 화면 구현)
-====================================== */
+/* 당첨 결과 팝업 */
 .overlay{
   position:fixed;
   inset:0;
@@ -682,7 +712,6 @@ button{cursor:pointer}
   border-color:#8fa4c6;
 }
 
-/* 아치형 분홍 축하 리본 */
 .ribbon-wrap{
   position:absolute;
   top:-42px;
@@ -698,7 +727,6 @@ button{cursor:pointer}
   filter:drop-shadow(0 4px 3px rgba(55,22,38,0.35));
 }
 
-/* 양옆 노란 별 */
 .card-star{
   position:absolute;
   width:42px;
@@ -709,7 +737,6 @@ button{cursor:pointer}
 .card-star.left{top:42px;left:16px;transform:rotate(-16deg)}
 .card-star.right{top:44px;right:18px;transform:rotate(14deg)}
 
-/* 메인 행: 큰 따봉 + 등수/상품 */
 .result-main{
   display:flex;
   align-items:center;
@@ -781,7 +808,6 @@ button{cursor:pointer}
   color:#3a4b66;
 }
 
-/* 행운 메시지 */
 .result-message{
   display:flex;
   align-items:center;
@@ -791,13 +817,8 @@ button{cursor:pointer}
   font-size:clamp(19px,3.5vw,26px);
   color:#231d26;
 }
-.msg-star{
-  width:24px;
-  height:24px;
-  flex-shrink:0;
-}
+.msg-star{width:24px;height:24px;flex-shrink:0}
 
-/* 확인 버튼 */
 .confirm-btn{
   min-width:142px;
   padding:8px 34px;
@@ -813,7 +834,6 @@ button{cursor:pointer}
 .confirm-btn:hover{filter:brightness(1.08)}
 .confirm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #103373}
 
-/* 가벼운 축하 꽃가루 */
 .confetti-layer{
   position:absolute;
   inset:-60px -40px;
@@ -898,9 +918,8 @@ button{cursor:pointer}
 
 /* 태블릿 반응형 */
 @media(max-width:980px){
-  .header{
-    grid-template-columns:230px 1fr;
-  }
+  .header{grid-template-columns:220px 1fr}
+  .header.no-char{grid-template-columns:1fr;gap:10px}
   .top-prizes{
     grid-column:1 / -1;
     grid-template-columns:1fr 1fr;
@@ -908,9 +927,7 @@ button{cursor:pointer}
     width:100%;
     margin:4px auto 0;
   }
-  .main{
-    grid-template-columns:1fr;
-  }
+  .main{grid-template-columns:1fr}
   .sidebar{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -925,10 +942,12 @@ button{cursor:pointer}
   .header{
     grid-template-columns:1fr;
     text-align:center;
-    gap:4px;
+    gap:6px;
     min-height:auto;
   }
-  .characters svg{max-width:210px}
+  .characters img{max-width:220px}
+  .header.no-char .title-line1{margin-right:6px;font-size:38px}
+  .header.no-char .title-line2{font-size:38px}
   .brand-title{margin-bottom:6px}
   .top-prizes{gap:5px}
   .prize-col{gap:5px}
@@ -953,7 +972,7 @@ button{cursor:pointer}
 <body>
 
 <div class="poster">
-  <!-- 모서리 장식 5각 별 (사진 동일) -->
+  <!-- 모서리 장식 5각 별 -->
   <svg class="corner-star cs-bl-big" viewBox="0 0 60 60" aria-hidden="true">
     <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffe135" stroke="#183a7a" stroke-width="2.5" stroke-linejoin="round"/>
   </svg>
@@ -968,75 +987,10 @@ button{cursor:pointer}
   </svg>
 
   <!-- 상단 헤더 -->
-  <header class="header">
-    <!-- 두 캐릭터 일러스트 -->
-    <div class="characters">
-      <svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" aria-label="신난 아이들 캐릭터">
-        <!-- 왼쪽 남자아이 -->
-        <g id="boy">
-          <!-- 뒷머리 -->
-          <path d="M22 92 C14 40 42 18 76 20 C110 22 128 45 122 96 L112 118 L30 118 Z" fill="#231c24" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 귀 -->
-          <ellipse cx="28" cy="96" rx="9" ry="12" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.5"/>
-          <ellipse cx="114" cy="95" rx="9" ry="12" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.5"/>
-          <!-- 얼굴 -->
-          <ellipse cx="71" cy="92" rx="43" ry="44" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.6"/>
-          <!-- 앞머리 -->
-          <path d="M27 83 C26 42 46 21 78 23 C106 25 120 46 117 82 C106 64 98 56 89 65 C84 53 74 52 67 66 C56 54 44 59 35 76 Z" fill="#231c24" stroke="#1a171f" stroke-width="3" stroke-linejoin="round"/>
-          <!-- 볼터치 -->
-          <ellipse cx="44" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
-          <ellipse cx="101" cy="98" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
-          <!-- 눈썹 -->
-          <path d="M47 76 Q56 70 64 75" fill="none" stroke="#1a171f" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M84 74 Q92 69 99 74" fill="none" stroke="#1a171f" stroke-width="3.2" stroke-linecap="round"/>
-          <!-- 눈 -->
-          <ellipse cx="56" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
-          <circle cx="57.4" cy="85" r="1.6" fill="#fff"/>
-          <ellipse cx="90" cy="86" rx="4.2" ry="5.2" fill="#1a171f"/>
-          <circle cx="91.4" cy="84" r="1.6" fill="#fff"/>
-          <!-- 입 (활짝 웃는 모양) -->
-          <path d="M62 103 Q77 101 87 102 Q85 120 74 120 C65 120 61 112 62 103 Z" fill="#cf4a49" stroke="#1a171f" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M66 115 Q75 111 82 115 Q79 119 74 119 C70 119 67 117 66 115 Z" fill="#f58d8a"/>
-          <!-- 빨간 셔츠 & 흰 카라 -->
-          <path d="M18 182 C20 144 36 130 57 128 L88 128 C110 130 124 146 128 182 Z" fill="#f0606f" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M51 129 L73 151 L94 129" fill="none" stroke="#fff6e6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M51 129 L73 151 L94 129" fill="none" stroke="#1a171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- 턱 옆에 대는 손 -->
-          <path d="M98 148 C96 136 99 117 103 112 C106 108 110 111 109 120 L111 112 C113 107 118 110 116 120 C119 114 123 117 120 126 C122 122 126 125 122 134 C119 144 113 152 105 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
-        </g>
-
-        <!-- 오른쪽 여자아이 -->
-        <g id="girl">
-          <!-- 단발 뒷머리 (끝이 살짝 바깥으로 뻗음) -->
-          <path d="M150 92 C148 36 172 19 207 20 C244 21 264 42 262 94 L270 128 C258 135 244 134 236 128 L174 128 C164 135 150 135 140 126 Z" fill="#231c24" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 얼굴 -->
-          <ellipse cx="206" cy="91" rx="41" ry="43" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.6"/>
-          <!-- 일자 앞머리 -->
-          <path d="M164 81 C164 40 183 22 208 22 C234 22 250 40 249 82 C239 70 232 61 224 66 C217 59 203 60 194 67 C184 58 175 65 164 81 Z" fill="#231c24" stroke="#1a171f" stroke-width="3" stroke-linejoin="round"/>
-          <!-- 볼터치 -->
-          <ellipse cx="180" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
-          <ellipse cx="232" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
-          <!-- 눈썹 -->
-          <path d="M180 76 Q188 71 195 75" fill="none" stroke="#1a171f" stroke-width="3" stroke-linecap="round"/>
-          <path d="M216 75 Q223 71 231 76" fill="none" stroke="#1a171f" stroke-width="3" stroke-linecap="round"/>
-          <!-- 눈 -->
-          <ellipse cx="188" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
-          <circle cx="189.4" cy="85" r="1.6" fill="#fff"/>
-          <ellipse cx="222" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
-          <circle cx="223.4" cy="85" r="1.6" fill="#fff"/>
-          <!-- 입 (활짝 웃는 모양) -->
-          <path d="M194 103 Q206 101 218 103 C217 119 212 121 206 121 C199 121 195 117 194 103 Z" fill="#cf4a49" stroke="#1a171f" stroke-width="2.8" stroke-linejoin="round"/>
-          <path d="M198 115 Q206 111 214 115 Q211 119 206 119 C202 119 199 117 198 115 Z" fill="#f58d8a"/>
-          <!-- 노란 셔츠 & 흰 카라 -->
-          <path d="M153 182 C156 146 171 131 191 129 L222 129 C244 131 258 148 261 182 Z" fill="#f6cf45" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M185 130 L206 151 L227 130" fill="none" stroke="#fff9eb" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M185 130 L206 151 L227 130" fill="none" stroke="#1a171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- 왼손 검지 들기 -->
-          <path d="M148 152 C143 144 142 132 146 125 L146 107 C146 102 153 102 153 107 L153 123 C158 121 163 127 161 137 C160 145 156 152 148 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
-          <!-- 오른손 검지 들기 -->
-          <path d="M261 152 C267 145 268 132 264 125 L264 108 C264 103 257 103 257 108 L257 123 C252 121 247 127 249 137 C250 145 254 152 261 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
-        </g>
-      </svg>
+  <header class="header no-char" id="posterHeader">
+    <!-- 원본 캐릭터 이미지가 들어가는 자리 (이미지 없으면 자동 숨김) -->
+    <div class="characters" id="charSlot" hidden>
+      <img id="charImg" alt="상단 캐릭터">
     </div>
 
     <!-- 타이틀 & 말풍선 -->
@@ -1110,6 +1064,16 @@ button{cursor:pointer}
               <button type="button" class="apply-btn" id="applyBtn">
                 수량 적용 및<br>새 뽑기판 만들기
               </button>
+
+              <!-- 원본 캐릭터 이미지 업로드 / 제거 -->
+              <div class="char-setting">
+                <div class="char-setting-label">상단 캐릭터 이미지 (선택)</div>
+                <div class="char-setting-btns">
+                  <label class="char-btn upload" for="charFileInput">이미지 넣기</label>
+                  <input type="file" id="charFileInput" accept="image/*" hidden>
+                  <button type="button" class="char-btn remove" id="charRemoveBtn" disabled>제거</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -1161,19 +1125,14 @@ button{cursor:pointer}
   <div class="result-card" id="resultCard">
     <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     <div class="result-inner">
-      <!-- 아치형 분홍 리본 배너 -->
       <div class="ribbon-wrap" id="ribbonWrap">
         <svg viewBox="0 0 460 105" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <!-- 뒷 리본 꼬리 -->
           <path d="M10 34 L78 24 L82 78 L14 88 L30 61 Z" fill="#e5658e" stroke="#241b25" stroke-width="4" stroke-linejoin="round"/>
           <path d="M450 34 L382 24 L378 78 L446 88 L430 61 Z" fill="#e5658e" stroke="#241b25" stroke-width="4" stroke-linejoin="round"/>
-          <!-- 접힌 그림자 -->
           <path d="M78 65 L64 78 L82 78 Z" fill="#a8355b" stroke="#241b25" stroke-width="3" stroke-linejoin="round"/>
           <path d="M382 65 L396 78 L378 78 Z" fill="#a8355b" stroke="#241b25" stroke-width="3" stroke-linejoin="round"/>
-          <!-- 메인 아치형 리본 -->
           <path d="M62 24 Q230 -8 398 24 L390 78 Q230 48 70 78 Z" fill="#f37fa4" stroke="#241b25" stroke-width="4.5" stroke-linejoin="round"/>
           <path d="M72 30 Q230 1 388 30" fill="none" stroke="#ffaac5" stroke-width="4" stroke-linecap="round"/>
-          <!-- 리본 문구 -->
           <text
             id="ribbonText"
             x="230"
@@ -1190,7 +1149,6 @@ button{cursor:pointer}
         </svg>
       </div>
 
-      <!-- 양옆 노란 별 -->
       <svg class="card-star left" id="starLeft" viewBox="0 0 60 60" aria-hidden="true">
         <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffcf33" stroke="#241b25" stroke-width="3.6" stroke-linejoin="round"/>
       </svg>
@@ -1198,7 +1156,6 @@ button{cursor:pointer}
         <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffcf33" stroke="#241b25" stroke-width="3.6" stroke-linejoin="round"/>
       </svg>
 
-      <!-- 중앙 아이콘 + 등수 + 상품명 -->
       <div class="result-main">
         <div class="result-thumb-box" id="resultIcon"></div>
         <div class="result-info">
@@ -1210,7 +1167,6 @@ button{cursor:pointer}
         </div>
       </div>
 
-      <!-- 하단 응원 문구 -->
       <div class="result-message" id="resultMessage">
         <svg class="msg-star" viewBox="0 0 60 60" aria-hidden="true">
           <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffca28"/>
@@ -1245,19 +1201,17 @@ const DEFAULT_PRODUCTS = [
 ];
 const DEFAULT_COUNTS = [1, 2, 3, 4, 5, 6, 7];
 
+/* HTML과 같은 폴더에 이미지 파일이 있을 때 고정하고 싶다면 파일명을 적으세요. 예: 'kids.png' */
+const DEFAULT_CHAR_IMAGE = '';
+
 /* 큰 따봉(당첨) / 아쉬운 손(꽝) SVG */
 const WIN_ICON_SVG = `
 <svg viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <!-- 빛나는 효과선 3개 -->
   <path d="M18 32 L32 39 M24 14 L38 25 M43 6 L48 21" stroke="#f2a921" stroke-width="5.5" stroke-linecap="round"/>
-  <!-- 따봉 손 -->
   <g transform="translate(8,8) rotate(-8 56 56)">
     <path d="M12 50 C12 43 18 39 27 39 L34 39 C35 28 36 10 47 8 C56 6 58 17 56 28 L54 37 L80 37 C89 37 93 44 89 52 C93 57 92 65 87 70 C89 76 87 83 80 86 C81 92 76 96 68 96 L28 96 C16 96 10 88 10 77 L10 54 Z" fill="#ffdf33" stroke="#221922" stroke-width="5.5" stroke-linejoin="round"/>
-    <!-- 소매/손등 라인 -->
     <path d="M10 53 L30 53 L30 94 L18 94 C13 91 10 84 10 77 Z" fill="#ffea6d" stroke="#221922" stroke-width="4.5" stroke-linejoin="round"/>
-    <!-- 접힌 손가락 구분선 -->
     <path d="M58 51 L86 51 M58 66 L85 66 M58 81 L79 81" stroke="#221922" stroke-width="4.5" stroke-linecap="round"/>
-    <!-- 하이라이트 & 음영 -->
     <path d="M44 17 C47 16 48 20 47 29" fill="none" stroke="#fff8c4" stroke-width="4" stroke-linecap="round"/>
     <path d="M38 43 C46 43 49 51 47 59" fill="none" stroke="#e99f12" stroke-width="4" stroke-linecap="round"/>
   </g>
@@ -1277,7 +1231,8 @@ let counts = [...DEFAULT_COUNTS];
 let tickets = [];
 let history = [];
 let showAll = false;
-let settingsOpen = true; // 기본 펼침 (사진과 동일), 버튼으로 열고 닫기 가능
+let settingsOpen = true;
+let charImage = DEFAULT_CHAR_IMAGE;
 
 const $ = id => document.getElementById(id);
 
@@ -1296,10 +1251,10 @@ function shuffle(arr) {
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify({
-      products, counts, tickets, history, settingsOpen
+      products, counts, tickets, history, settingsOpen, charImage
     }));
   } catch (e) {
-    /* 저장소가 제한된 환경에서도 동작 */
+    /* 저장소 제한 환경에서도 정상 동작 */
   }
 }
 
@@ -1314,13 +1269,66 @@ function load() {
     tickets = data.tickets;
     history = Array.isArray(data.history) ? data.history : [];
     if (typeof data.settingsOpen === 'boolean') settingsOpen = data.settingsOpen;
+    charImage = typeof data.charImage === 'string' ? data.charImage : DEFAULT_CHAR_IMAGE;
     return true;
   } catch (e) {
     return false;
   }
 }
 
-/* 새 뽑기판 생성 */
+/* 캐릭터 원본 이미지 표시/숨김 */
+function renderCharacter() {
+  const header = $('posterHeader');
+  const slot = $('charSlot');
+  const img = $('charImg');
+  const removeBtn = $('charRemoveBtn');
+
+  if (charImage) {
+    header.classList.remove('no-char');
+    slot.hidden = false;
+    img.src = charImage;
+    removeBtn.disabled = false;
+  } else {
+    header.classList.add('no-char');
+    slot.hidden = true;
+    img.removeAttribute('src');
+    removeBtn.disabled = true;
+  }
+}
+
+/* 캐릭터 이미지 파일 업로드 */
+$('charFileInput').addEventListener('change', e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    alert('이미지 파일(PNG, JPG 등)을 선택해주세요.');
+    e.target.value = '';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    charImage = String(reader.result);
+    renderCharacter();
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        products, counts, tickets, history, settingsOpen, charImage
+      }));
+    } catch (err) {
+      alert('이미지는 적용되었지만 용량이 커서 브라우저 자동 저장은 생략되었습니다.');
+    }
+    e.target.value = '';
+  };
+  reader.readAsDataURL(file);
+});
+
+/* 캐릭터 이미지 제거 */
+$('charRemoveBtn').addEventListener('click', () => {
+  charImage = '';
+  renderCharacter();
+  save();
+});
+
+/* 새 뽑기판 생성 (업로드한 캐릭터 이미지는 유지) */
 function createBoard() {
   tickets = [];
   counts.forEach((count, i) => {
@@ -1402,7 +1410,7 @@ function renderTop() {
   box.append(leftCol, rightCol);
 }
 
-/* 설정 입력란 렌더링 */
+/* 설정 입력란 */
 function updateCountSummary() {
   const countInputs = [...document.querySelectorAll('[data-count]')];
   let sum = 0;
@@ -1504,7 +1512,7 @@ function applyCellState(btn, t, i) {
   }
 }
 
-/* 뽑기판 전체 생성 */
+/* 뽑기판 생성 */
 function renderGrid() {
   const grid = $('grid');
   grid.innerHTML = '';
@@ -1576,6 +1584,7 @@ function renderHistory() {
 }
 
 function renderAll() {
+  renderCharacter();
   applySettingsOpenState();
   renderTop();
   renderEditor();
@@ -1584,7 +1593,7 @@ function renderAll() {
   renderHistory();
 }
 
-/* 당첨 축하 꽃가루 */
+/* 축하 꽃가루 */
 function spawnConfetti() {
   const layer = $('confettiLayer');
   layer.innerHTML = '';
@@ -1615,7 +1624,6 @@ function draw(i) {
 
   save();
 
-  // 클릭한 칸만 즉시 갱신 (깜빡임 방지)
   const cellBtn = document.querySelector(`.cell[data-index="${i}"]`);
   if (cellBtn) applyCellState(cellBtn, t, i);
 
@@ -1644,16 +1652,13 @@ function draw(i) {
   $('resultProduct').textContent = isLose ? '다음 기회에!' : t.product;
   $('resultMsgText').textContent = isLose ? '다시 한번 도전해 보세요!' : '행운을 드려요!';
 
-  if (isLose) {
-    $('confettiLayer').innerHTML = '';
-  } else {
-    spawnConfetti();
-  }
+  if (isLose) $('confettiLayer').innerHTML = '';
+  else spawnConfetti();
 
   $('overlay').classList.add('show');
 }
 
-/* 당첨 결과창 닫기 */
+/* 결과창 닫기 */
 function closeResult() {
   $('overlay').classList.remove('show');
 }
@@ -1662,11 +1667,10 @@ $('overlay').addEventListener('click', e => {
   if (e.target === $('overlay')) closeResult();
 });
 
-/* 상품명 & 수량 적용 및 새 뽑기판 생성 */
+/* 상품명 & 수량 적용 */
 $('applyBtn').addEventListener('click', () => {
   const newProducts = [...document.querySelectorAll('[data-product]')]
     .map(el => el.value.trim());
-
   const rawCounts = [...document.querySelectorAll('[data-count]')]
     .map(el => el.value.trim());
 
@@ -1674,7 +1678,6 @@ $('applyBtn').addEventListener('click', () => {
     alert('당첨 상품명을 모두 입력해주세요.');
     return;
   }
-
   if (rawCounts.some(v => v === '' || !Number.isInteger(Number(v)) || Number(v) < 0)) {
     alert('당첨 수량은 0 이상의 정수로 입력해주세요.');
     return;
@@ -1691,7 +1694,7 @@ $('applyBtn').addEventListener('click', () => {
 
   products = newProducts;
   counts = newCounts;
-  settingsOpen = false; // 적용 후 깔끔하게 접기 (언제든 다시 열 수 있음)
+  settingsOpen = false;
   createBoard();
   alert('새 뽑기판이 준비되었습니다!');
 });
@@ -1706,7 +1709,6 @@ $('moreBtn').addEventListener('click', () => {
 function openHistory() {
   const box = $('fullHistory');
   box.innerHTML = '';
-
   if (!history.length) {
     box.innerHTML = '<div class="empty">추첨 기록이 없습니다.</div>';
   } else {
@@ -1724,7 +1726,7 @@ $('historyModal').addEventListener('click', e => {
   if (e.target === $('historyModal')) $('historyModal').classList.remove('show');
 });
 
-/* 키보드 편의 기능 */
+/* 키보드 단축키 */
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if ($('overlay').classList.contains('show')) closeResult();
