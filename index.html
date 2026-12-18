@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -6,341 +5,637 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>추억의 뽑기판</title>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
-
 <style>
 :root{
-  --blue:#1761bd;
-  --dark:#123b87;
-  --cream:#fff2d4;
-  --red:#ed4937;
-  --yellow:#ffdc35;
+  --navy:#0e3883;
+  --navy-deep:#0b2861;
+  --blue-tile:#1f65cb;
+  --blue-tile-dark:#174fa8;
+  --cream:#fff5de;
+  --cream-header:#f5e4c3;
+  --ink:#1b1a24;
+  --gold:#ffde2e;
+  --red:#e94a36;
+  /* 따봉 아이콘 SVG Data URI (격자 400칸용) */
+  --thumb-svg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 31 C12 28 15 26 20 26 L23 26 C24 20 24 10 30 9 C35 8 36 14 35 20 L34 25 L48 25 C53 25 55 29 53 33 C55 36 55 40 52 43 C53 46 52 50 48 52 C49 55 46 57 42 57 L20 57 C14 57 11 53 11 47 L11 33 Z' fill='%23ffdf33' stroke='%231b171c' stroke-width='3.8' stroke-linejoin='round'/%3E%3Cpath d='M11 33 L21 33 L21 55 L15 55 C12 53 11 50 11 46 Z' fill='%23ffe96c' stroke='%231b171c' stroke-width='3.2' stroke-linejoin='round'/%3E%3Cpath d='M36 33 L52 33 M36 41 L51 41 M36 49 L48 49' stroke='%231b171c' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M28 14 C30 13 31 15 30 21' fill='none' stroke='%23fff8bd' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M25 28 C29 28 31 32 30 37' fill='none' stroke='%23e8a313' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E");
 }
+
 *{box-sizing:border-box}
 body{
   margin:0;
-  padding:12px;
-  background:#dff1ff;
-  font-family:'Jua',sans-serif;
-  color:#142f69;
+  padding:16px;
+  min-height:100vh;
+  background:#d7ecff;
+  font-family:'Jua','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  color:var(--navy);
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
 }
 button,input{font:inherit}
 button{cursor:pointer}
-.app{max-width:1550px;margin:auto}
 
-/* 배경 및 전체 구성 */
-.main{
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 245px;
-  gap:13px;
-  align-items:start;
-}
-.board{
-  padding:10px;
+/* 전체 포스터 컨테이너 (방사형 파란 배경) */
+.poster{
+  position:relative;
+  width:100%;
+  max-width:1180px;
+  padding:14px 16px 20px;
+  border-radius:16px;
+  border:4px solid #13397f;
   background:
-    repeating-conic-gradient(from 0deg at 50% 50%,
-    #2676d2 0deg 15deg,#2169c3 15deg 30deg);
-  border:4px solid #153e87;
-  border-radius:5px;
-  box-shadow:0 6px 20px #163d7440;
-  min-width:0;
+    radial-gradient(circle at 38% 12%, rgba(92,178,255,0.42) 0%, rgba(25,112,214,0) 52%),
+    repeating-conic-gradient(from -4deg at 38% 14%,
+      #2a86ea 0deg 10deg,
+      #1b6ad0 10deg 20deg);
+  box-shadow:0 12px 32px rgba(13,43,97,0.34);
+  overflow:hidden;
 }
 
-/* 상단 */
+/* 하단 모서리 장식 별 (사진 동일 5각 별) */
+.corner-star{
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+}
+.cs-bl-big{left:14px;bottom:14px;width:44px;height:44px}
+.cs-bl-sm{left:108px;bottom:18px;width:24px;height:24px}
+.cs-br-sm{right:92px;bottom:28px;width:26px;height:26px}
+.cs-br-big{right:26px;bottom:14px;width:46px;height:46px}
+
+/* 상단 헤더 */
 .header{
+  position:relative;
+  z-index:2;
   display:grid;
-  grid-template-columns:1.2fr 1.1fr;
+  grid-template-columns:280px minmax(220px,1fr) minmax(300px,425px);
   gap:10px;
   align-items:center;
-  padding:7px;
-  min-height:155px;
+  min-height:158px;
+  padding:2px 4px 8px;
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:5px;
-}
+
+/* 캐릭터 영역 */
 .characters{
-  width:43%;
-  max-width:205px;
-  flex-shrink:0;
+  width:100%;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
 }
-.characters svg{width:100%;display:block}
+.characters svg{
+  width:100%;
+  max-width:280px;
+  height:auto;
+  display:block;
+  filter:drop-shadow(0 4px 4px rgba(10,33,82,0.28));
+}
+
+/* 타이틀 */
+.title-wrap{
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:0 4px;
+}
 .brand-title{
   font-family:'Black Han Sans',sans-serif;
-  font-size:clamp(30px,4vw,55px);
-  line-height:1.03;
+  line-height:0.95;
   letter-spacing:-2px;
-  color:#ffde34;
-  -webkit-text-stroke:2px #29202b;
-  text-shadow:3px 4px 0 #a72e22,5px 6px 0 #172b67;
-  transform:rotate(-2deg);
+  transform:rotate(-4deg);
+  margin-bottom:8px;
+  user-select:none;
 }
-.brand-title span{color:#ff5946}
+.title-line1{
+  display:block;
+  font-size:clamp(42px,4.8vw,64px);
+  color:#ff5e47;
+  -webkit-text-stroke:3px #231823;
+  paint-order:stroke fill;
+  text-shadow:
+    3px 4px 0 #a3271e,
+    5px 6px 0 #16295c,
+    0 9px 14px rgba(9,25,68,0.35);
+}
+.title-line2{
+  display:block;
+  font-size:clamp(46px,5.2vw,68px);
+  margin-top:-2px;
+  color:#ffdf35;
+  -webkit-text-stroke:3px #231823;
+  paint-order:stroke fill;
+  text-shadow:
+    3px 4px 0 #a85c10,
+    5px 7px 0 #16295c,
+    0 9px 14px rgba(9,25,68,0.35);
+}
 .brand-sub{
-  display:inline-block;
-  margin-top:10px;
-  padding:5px 10px;
-  background:#fff6e4;
-  border:2px solid #183b80;
-  border-radius:20px;
-  font-size:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 16px;
+  background:#0f3a84;
+  color:#fff;
+  border:2.5px solid #e6f2ff;
+  border-radius:999px;
+  font-size:clamp(12px,1.25vw,16px);
+  letter-spacing:0.2px;
   white-space:nowrap;
+  box-shadow:0 3px 0 #0a2559, 0 5px 10px rgba(0,0,0,0.22);
 }
+
+/* 상단 2열 등수별 상품 배지 */
 .top-prizes{
   display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:5px;
+  grid-template-columns:1.12fr 0.94fr;
+  gap:8px;
+  align-items:center;
+}
+.prize-col{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
 }
 .top-prize{
-  min-width:0;
   display:flex;
   align-items:center;
   gap:5px;
-  padding:6px 8px;
-  border:2px solid #162b59;
-  border-radius:22px;
-  background:#fff6e9;
-  font-size:clamp(10px,1.2vw,15px);
-  color:#252536;
+  padding:5px 10px;
+  border-radius:999px;
+  background:#fffaf0;
+  border:2.5px solid #163a7d;
+  box-shadow:0 2px 0 #0e2e69, 0 4px 8px rgba(0,0,0,0.16);
+  color:#231e28;
+  font-size:clamp(12px,1.2vw,16px);
+  min-width:0;
 }
 .top-prize b{
-  color:#d93e35;
   white-space:nowrap;
+  font-size:1.05em;
 }
-.top-prize span{
+.top-prize .tp-star-l{
+  font-size:0.8em;
+  line-height:1;
+}
+.top-prize .tp-name{
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
+  flex:1;
+  min-width:0;
 }
-.star{color:#e94b40;margin-left:auto}
+.top-prize .tp-star-r{
+  margin-left:auto;
+  font-size:0.78em;
+  line-height:1;
+}
 
-/* 통계 */
+/* 등수별 컬러 */
+.rk-1{color:#da3428}
+.rk-2{color:#185cc0}
+.rk-3{color:#c9631c}
+.rk-4{color:#493d54}
+.rk-5{color:#785b1b}
+.rk-6{color:#215ca4}
+.rk-7{color:#b13e28}
+
+.bg-rk-1{background:#fbd2c1;color:#cc3024;border-color:#e5a790}
+.bg-rk-2{background:#d4e7ff;color:#1755b5;border-color:#9fc4f2}
+.bg-rk-3{background:#fde5c5;color:#bf5d15;border-color:#e6c08f}
+.bg-rk-4{background:#ece6f2;color:#4a3c55;border-color:#c8bed2}
+.bg-rk-5{background:#f3ecd3;color:#735619;border-color:#d8caa1}
+.bg-rk-6{background:#d7e9fc;color:#21579a;border-color:#a5c7ec}
+.bg-rk-7{background:#f8dfd0;color:#aa3c26;border-color:#dfba9e}
+
+/* 전체 너비 통계 바 */
 .stats{
+  position:relative;
+  z-index:2;
   display:grid;
   grid-template-columns:repeat(3,1fr);
   align-items:center;
   text-align:center;
-  padding:9px 4px;
-  margin:5px 0 12px;
-  border:3px solid #d6e9ff;
-  border-radius:30px;
-  background:#17418e;
-  color:white;
-  box-shadow:inset 0 0 0 2px #315fa8;
-  font-size:clamp(12px,1.5vw,20px);
+  padding:8px 12px;
+  margin:4px 0 12px;
+  border-radius:999px;
+  background:linear-gradient(180deg,#184ea4,#0d3679);
+  border:3px solid #d5e8ff;
+  box-shadow:0 0 0 2px #0b265a, 0 4px 10px rgba(8,29,71,0.34);
+  color:#fff;
+  font-size:clamp(15px,1.8vw,24px);
 }
-.stats>div+div{border-left:2px solid #d3e2ff}
+.stats>div{
+  display:flex;
+  justify-content:center;
+  align-items:baseline;
+  gap:4px;
+}
+.stats>div+div{
+  border-left:2.5px solid #d9e9ff;
+}
 .stats strong{
-  color:#ffe13b;
   font-family:'Black Han Sans',sans-serif;
-  font-size:clamp(21px,2.5vw,34px);
-  margin-left:5px;
+  font-size:clamp(24px,2.9vw,38px);
+  line-height:1;
+  color:var(--gold);
+  margin:0 2px 0 6px;
+  text-shadow:2px 2px 0 #0a204d;
+  font-weight:normal;
 }
 
-/* 뽑기판 */
+/* 메인 영역 (격자 + 오른쪽 패널) */
+.main{
+  position:relative;
+  z-index:2;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 262px;
+  gap:12px;
+  align-items:start;
+}
+
+/* 격자 래퍼 (당첨 팝업 기준 영역) */
+.board-wrap{
+  position:relative;
+  min-width:0;
+}
+
+/* 20×20 뽑기판 */
 .grid{
   display:grid;
   grid-template-columns:repeat(20,minmax(0,1fr));
   gap:2px;
   padding:3px;
-  background:#103c88;
-  border:2px solid #143b80;
-  border-radius:3px;
+  background:#5c98ee;
+  border:3px solid #ffffff;
+  border-radius:4px;
+  box-shadow:0 0 0 2px #133c84, 0 6px 14px rgba(10,33,80,0.35);
 }
 .cell{
+  position:relative;
   aspect-ratio:1;
   min-width:0;
   padding:0;
-  border:1px solid #123e8a;
-  background:linear-gradient(145deg,#3987e2,#1b57ad);
-  color:#ffdf30;
-  font-size:clamp(8px,1.3vw,17px);
-  text-shadow:1px 2px #8c4d00;
-  display:grid;
-  place-items:center;
-  transition:.12s;
+  border:1px solid #0f3f8f;
+  background:linear-gradient(155deg,#2d77de 0%,#1d5cc2 65%,#164b9e 100%);
+  border-radius:1px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .1s ease, filter .1s ease;
   overflow:hidden;
+}
+.cell::before{
+  content:"";
+  width:84%;
+  height:84%;
+  background-image:var(--thumb-svg);
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  filter:drop-shadow(0 1px 0 rgba(10,32,76,0.5));
 }
 .cell:hover:not(:disabled){
-  background:#4c9aef;
-  transform:scale(1.1);
-  z-index:2;
+  transform:scale(1.14);
+  filter:brightness(1.14);
+  z-index:3;
+  box-shadow:0 2px 8px rgba(0,0,0,0.35);
 }
-.cell:disabled{cursor:default}
+.cell:active:not(:disabled){
+  transform:scale(0.98);
+}
+.cell:disabled{
+  cursor:default;
+}
+.cell.opened::before{
+  display:none;
+}
 .cell.opened{
-  background:#f9e8bf;
-  color:#173f86;
-  font-size:clamp(8px,1vw,13px);
-  text-shadow:none;
+  font-size:clamp(8px,0.95vw,13px);
   font-weight:bold;
+  line-height:1;
+  letter-spacing:-0.5px;
 }
-.cell.opened.prize{background:#ffdc6d;color:#a52d20}
-.cell.opened.lose{background:#dce7f5;color:#697c9b}
+.cell.opened.prize{
+  background:linear-gradient(180deg,#ffe985,#ffc93d);
+  color:#a82a1e;
+  border-color:#c68314;
+  text-shadow:0 1px 0 rgba(255,255,255,0.65);
+}
+.cell.opened.lose{
+  background:#d8e6f8;
+  color:#586e90;
+  border-color:#96aed0;
+}
 
-/* 오른쪽 패널 */
-.sidebar{display:grid;gap:12px}
-.panel{
-  background:#fff5e3;
-  border:3px solid #173c7d;
-  border-radius:15px;
-  overflow:hidden;
-  box-shadow:0 4px 12px #163b7025;
-}
-.panel-title{
+/* 오른쪽 사이드바 */
+.sidebar{
   display:flex;
-  justify-content:space-between;
+  flex-direction:column;
+  gap:11px;
+  min-width:0;
+}
+.panel{
+  background:var(--cream);
+  border:3px solid #133c84;
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 0 rgba(12,41,94,0.3), 0 6px 14px rgba(10,30,70,0.2);
+}
+
+/* 패널 헤더 */
+.panel-head{
+  display:flex;
   align-items:center;
-  gap:5px;
-  padding:10px;
-  background:#f8e6cc;
-  border-bottom:2px solid #d8c7a9;
-  font-size:16px;
-  font-weight:bold;
-}
-.panel-body{padding:10px}
-.description{
-  text-align:center;
-  color:#53678f;
-  font-size:12px;
-  line-height:1.6;
-  margin:0 0 10px;
-}
-.editor-row{
-  display:grid;
-  grid-template-columns:44px minmax(0,1fr);
+  justify-content:center;
   gap:6px;
-  margin-bottom:7px;
-}
-.rank{
-  display:grid;
-  place-items:center;
-  border:1px solid #d7a88d;
-  border-radius:7px;
-  background:#f9d7c0;
-  color:#b33c2e;
+  padding:9px 10px;
+  background:var(--cream-header);
+  border-bottom:2.5px solid #d5bfa0;
+  color:#1c2544;
   font-size:17px;
   font-weight:bold;
 }
-.rank.r2{background:#dceaff;color:#1957a8}
-.rank.r3{background:#f7e1c9;color:#a34723}
-.editor-row input{
+.panel-head svg{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+
+/* 열고 닫기 가능한 설정 토글 버튼 */
+.settings-toggle-btn{
+  width:100%;
+  border:0;
+  background:var(--cream-header);
+  color:#1c2544;
+  font-size:17px;
+  font-weight:bold;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:9px 10px;
+  border-bottom:2.5px solid #d5bfa0;
+  transition:background .15s;
+}
+.settings-toggle-btn:hover{
+  background:#f0dbb3;
+}
+.settings-toggle-btn.is-collapsed{
+  border-bottom-color:transparent;
+}
+.st-left{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.st-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  padding:2px 8px;
+  border-radius:999px;
+  background:#fff7e8;
+  border:1.5px solid #1e3d7a;
+  color:#173d82;
+  font-size:12px;
+}
+.st-arrow{
+  display:inline-block;
+  font-size:10px;
+  transition:transform .2s ease;
+}
+.settings-toggle-btn.is-collapsed .st-arrow{
+  transform:rotate(-180deg);
+}
+
+/* 부드러운 접기/펼치기 */
+.settings-collapse{
+  display:grid;
+  grid-template-rows:1fr;
+  transition:grid-template-rows .24s ease;
+}
+.settings-collapse.is-collapsed{
+  grid-template-rows:0fr;
+}
+.settings-inner{
+  overflow:hidden;
+}
+.panel-body{
+  padding:10px;
+}
+.description{
+  text-align:center;
+  color:#343f5e;
+  font-size:13px;
+  line-height:1.4;
+  margin:0 0 9px;
+}
+
+/* 상품명 & 수량 입력 행 */
+.editor-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.editor-row{
+  display:grid;
+  grid-template-columns:40px minmax(0,1fr) 54px;
+  gap:5px;
+  align-items:center;
+}
+.rank-tag{
+  display:grid;
+  place-items:center;
+  height:32px;
+  border-radius:6px;
+  border:1.5px solid transparent;
+  font-size:15px;
+  font-weight:bold;
+}
+.name-input{
   width:100%;
   min-width:0;
-  border:2px solid #83798a;
-  border-radius:6px;
-  padding:8px;
-  font-size:13px;
-  background:#fff;
-  color:#292536;
-}
-.count-row{
-  margin:0 0 8px 50px;
-  font-size:12px;
-  color:#5b6680;
-}
-.count-row input{
-  width:65px;
-  margin-left:5px;
-  padding:4px;
-  border:1px solid #b9a98e;
+  height:32px;
+  padding:3px 7px;
+  border:1.8px solid #353042;
   border-radius:5px;
+  background:#fff;
+  color:#231f2a;
+  font-size:14px;
 }
-.btn{
-  border:2px solid #182c66;
-  border-radius:12px;
-  color:white;
-  font-weight:bold;
-  padding:11px 8px;
-  background:#2458b6;
-  box-shadow:0 3px 0 #102e6b;
-}
-.btn:hover{filter:brightness(1.12)}
-.btn.purple{
-  background:linear-gradient(135deg,#6354dc,#3735a3);
-}
-.btn.red{
-  background:#ed4b37;
-}
-.apply{
-  width:100%;
-  margin-top:9px;
-  line-height:1.3;
-}
-.settings-toggle{
-  width:100%;
+.count-box{
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  gap:2px;
+  height:32px;
+  padding:0 4px 0 3px;
+  border:1.8px solid #353042;
+  border-radius:5px;
+  background:#fffdf8;
+  font-size:12px;
+  color:#423c4e;
+}
+.count-input{
+  width:100%;
+  min-width:0;
   border:0;
   background:transparent;
-  color:#142f69;
-  font-size:16px;
-  font-weight:bold;
+  color:#1c2544;
+  text-align:right;
+  font-size:13px;
   padding:0;
+  -moz-appearance:textfield;
 }
-.arrow{transition:transform .2s}
-details[open] .arrow{transform:rotate(180deg)}
-details summary{list-style:none;cursor:pointer}
-details summary::-webkit-details-marker{display:none}
-.settings-content{padding-top:10px}
+.count-input:focus{outline:none}
+.count-input::-webkit-inner-spin-button,
+.count-input::-webkit-outer-spin-button{
+  opacity:1;
+}
+.name-input:focus,
+.count-box:focus-within{
+  outline:none;
+  border-color:#2669d0;
+  box-shadow:0 0 0 2px rgba(38,105,208,0.2);
+}
 
-/* 记录 */
-.history-list{
+.editor-col-head{
   display:grid;
-  gap:7px;
+  grid-template-columns:40px minmax(0,1fr) 54px;
+  gap:5px;
+  margin-bottom:3px;
+  font-size:11px;
+  color:#6c6252;
+  text-align:center;
+}
+.count-summary{
+  margin:8px 0 0;
+  padding:5px 7px;
+  border-radius:7px;
+  background:#f4e8d2;
+  font-size:12px;
+  color:#313d63;
+  text-align:center;
+}
+.count-summary strong{color:#c93529}
+.count-summary.is-over{
+  background:#ffd9d5;
+  color:#a81c12;
+  font-weight:bold;
+}
+
+.apply-btn{
+  width:100%;
+  margin-top:9px;
+  padding:10px 8px;
+  border:2.5px solid #16245e;
+  border-radius:10px;
+  background:linear-gradient(180deg,#5b4fd8 0%,#35329e 100%);
+  color:#fff;
+  font-size:16px;
+  line-height:1.25;
+  box-shadow:0 3px 0 #181a57, inset 0 1px 0 rgba(255,255,255,0.35);
+  transition:transform .08s, filter .12s;
+}
+.apply-btn:hover{filter:brightness(1.1)}
+.apply-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #181a57}
+
+/* 최근 추첨 기록 */
+.history-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-height:105px;
 }
 .history-row{
   display:grid;
-  grid-template-columns:44px 42px minmax(0,1fr);
-  gap:4px;
+  grid-template-columns:46px 40px minmax(0,1fr);
+  gap:6px;
   align-items:center;
-  font-size:12px;
-  color:#292536;
-  border-bottom:1px solid #e6d9c4;
-  padding-bottom:6px;
+  padding:2px 2px 5px;
+  border-bottom:1.5px solid #e6d7bd;
+  font-size:14px;
+  color:#25212d;
+}
+.history-row:last-child{border-bottom:0;padding-bottom:2px}
+.history-no{
+  text-align:right;
+  color:#2e334a;
+  font-size:13.5px;
 }
 .history-rank{
-  text-align:center;
+  display:grid;
+  place-items:center;
+  height:23px;
   border-radius:5px;
-  background:#f7dfad;
-  color:#ba4131;
+  border:1px solid transparent;
+  font-size:12.5px;
   font-weight:bold;
-  padding:3px;
 }
 .history-product{
   overflow:hidden;
   text-overflow:ellipsis;
   white-space:nowrap;
 }
-.more{
+.more-btn{
   display:block;
   width:100%;
-  margin-top:8px;
+  margin-top:6px;
   border:0;
   background:transparent;
-  color:#203b77;
-  font-weight:bold;
-  padding:5px;
+  color:#1a3673;
+  font-size:14px;
+  padding:4px 0 0;
 }
-.empty{text-align:center;color:#8992a5;font-size:12px;padding:15px}
+.more-btn:hover{text-decoration:underline}
+.empty{
+  text-align:center;
+  color:#7e7567;
+  font-size:13px;
+  padding:26px 8px;
+}
 
 /* 하단 버튼 */
 .bottom{
+  position:relative;
+  z-index:2;
   display:flex;
   justify-content:center;
-  gap:35px;
-  margin:15px 0 5px;
+  gap:36px;
+  margin-top:16px;
 }
-.bottom button{
-  min-width:200px;
-  padding:14px 20px;
-  border-radius:30px;
-  border:3px solid white;
-  outline:3px solid #173a80;
-  font-size:17px;
+.pill-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-width:255px;
+  padding:11px 28px;
+  border-radius:999px;
+  border:3px solid #fff;
+  outline:3px solid #13397f;
+  color:#fff;
+  font-size:21px;
+  text-shadow:0 2px 0 rgba(0,0,0,0.28);
+  box-shadow:0 5px 0 #0d2b66, 0 8px 16px rgba(9,28,69,0.34), inset 0 2px 0 rgba(255,255,255,0.42);
+  transition:transform .08s, filter .12s;
 }
+.pill-btn svg{
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+}
+.pill-btn.blue{
+  background:linear-gradient(180deg,#308ced 0%,#1658b9 100%);
+}
+.pill-btn.red{
+  background:linear-gradient(180deg,#f6634b 0%,#d73322 100%);
+}
+.pill-btn:hover{filter:brightness(1.08)}
+.pill-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #0d2b66}
 
-/* 결과 화면 */
+/* ======================================
+   당첨 결과 팝업 (사진 가운데 화면 구현)
+====================================== */
 .overlay{
   position:fixed;
   inset:0;
@@ -348,107 +643,203 @@ details summary::-webkit-details-marker{display:none}
   display:none;
   justify-content:center;
   align-items:center;
-  padding:15px;
-  background:#082a68b8;
-  backdrop-filter:blur(3px);
+  padding:20px;
+  background:rgba(10,36,88,0.42);
+  backdrop-filter:blur(1.5px);
 }
 .overlay.show{display:flex}
+
 .result-card{
   position:relative;
-  width:min(590px,100%);
-  padding:15px;
-  background:#fff0c9;
-  border:7px solid #d8a84c;
-  border-radius:25px;
-  box-shadow:0 10px 0 #844d24,0 20px 55px #0008;
-  animation:resultPop .3s ease;
+  width:min(545px,94vw);
+  padding:11px;
+  border-radius:24px;
+  background:linear-gradient(180deg,#f3cb72 0%,#d4993a 100%);
+  border:4px solid #4c2e16;
+  box-shadow:
+    0 9px 0 #8a561e,
+    0 22px 48px rgba(7,22,58,0.52);
+  animation:resultPop .28s cubic-bezier(.18,1.3,.32,1);
 }
+.result-card.is-lose{
+  background:linear-gradient(180deg,#c9d6ea 0%,#8ea2c2 100%);
+  border-color:#2b3b57;
+  box-shadow:
+    0 9px 0 #536888,
+    0 22px 48px rgba(7,22,58,0.52);
+}
+
 .result-inner{
-  border:3px solid #a45a29;
-  border-radius:17px;
-  padding:15px;
+  position:relative;
+  border-radius:16px;
+  padding:48px 26px 22px;
+  background:radial-gradient(circle at 50% 42%,#fffdf0 0%,#fff2c9 68%,#fbe4a4 100%);
+  border:3px solid #d19942;
   text-align:center;
-  position:relative;
 }
-.ribbon{
-  position:relative;
+.result-card.is-lose .result-inner{
+  background:radial-gradient(circle at 50% 42%,#f7faff 0%,#e5ecf7 75%,#d5dfef 100%);
+  border-color:#8fa4c6;
+}
+
+/* 아치형 분홍 축하 리본 */
+.ribbon-wrap{
+  position:absolute;
+  top:-42px;
+  left:50%;
+  transform:translateX(-50%) rotate(-1.6deg);
+  width:min(440px,96%);
+  pointer-events:none;
+}
+.ribbon-wrap svg{
+  width:100%;
+  height:auto;
   display:block;
-  width:85%;
-  margin:-35px auto 5px;
-  padding:12px 5px;
-  background:#ed78a0;
-  border:4px solid #292039;
-  border-radius:12px;
-  color:white;
-  font-family:'Black Han Sans',sans-serif;
-  font-size:clamp(23px,5vw,37px);
-  text-shadow:2px 3px #81354e;
-  transform:rotate(-2deg);
+  filter:drop-shadow(0 4px 3px rgba(55,22,38,0.35));
 }
-.result-stars{
-  display:flex;
-  justify-content:space-between;
-  padding:0 5px;
-  color:#f0b329;
-  font-size:35px;
+
+/* 양옆 노란 별 */
+.card-star{
+  position:absolute;
+  width:42px;
+  height:42px;
+  pointer-events:none;
+  filter:drop-shadow(0 2px 0 rgba(80,45,10,0.3));
 }
+.card-star.left{top:42px;left:16px;transform:rotate(-16deg)}
+.card-star.right{top:44px;right:18px;transform:rotate(14deg)}
+
+/* 메인 행: 큰 따봉 + 등수/상품 */
 .result-main{
   display:flex;
-  justify-content:center;
   align-items:center;
-  gap:15px;
-  margin:5px 0;
+  justify-content:center;
+  gap:16px;
+  margin-top:4px;
 }
-.result-thumb{
-  font-size:clamp(65px,13vw,115px);
-  filter:drop-shadow(2px 4px 0 #a87524);
+.result-thumb-box{
+  position:relative;
+  width:clamp(112px,22vw,152px);
+  flex-shrink:0;
+}
+.result-thumb-box svg{
+  width:100%;
+  height:auto;
+  display:block;
+  filter:drop-shadow(3px 5px 0 rgba(145,98,28,0.32));
+}
+.result-info{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
 }
 .result-rank{
   font-family:'Black Han Sans',sans-serif;
-  font-size:clamp(39px,8vw,67px);
-  color:#e84935;
-  text-shadow:2px 3px #b88a3a;
-  line-height:1.2;
+  font-size:clamp(44px,8.5vw,70px);
+  line-height:1;
+  letter-spacing:-1px;
+  white-space:nowrap;
+  display:flex;
+  align-items:baseline;
+  gap:10px;
 }
-.result-rank small{
-  color:#30232a;
-  font-size:.7em;
+.result-rank-num{
+  color:#f05936;
+  -webkit-text-stroke:3px #231823;
+  paint-order:stroke fill;
+  text-shadow:3px 4px 0 #a32c19, 4px 6px 0 rgba(0,0,0,0.22);
 }
-.result-product{
-  width:85%;
-  margin:8px auto;
-  padding:10px;
-  border:3px solid #c85d49;
-  border-radius:30px;
-  background:#f9d8cb;
-  color:#39262c;
-  font-size:clamp(18px,4vw,27px);
-  font-weight:bold;
-  overflow-wrap:anywhere;
+.result-rank-label{
+  font-size:0.66em;
+  color:#231d25;
 }
-.result-message{
-  font-size:clamp(16px,3.5vw,23px);
-  color:#30252d;
-  margin:10px 0;
-}
-.result-message span{color:#e5a91f}
-.confirm{
-  min-width:150px;
-  background:#2788dd;
-  border:3px solid #172b59;
-  border-radius:30px;
-  padding:10px 30px;
-  color:white;
-  font-size:21px;
-  font-weight:bold;
-  box-shadow:0 3px 0 #153c78;
-}
-@keyframes resultPop{
-  from{transform:scale(.75);opacity:0}
-  to{transform:scale(1);opacity:1}
+.result-card.is-lose .result-rank-num{
+  color:#60779b;
+  text-shadow:3px 4px 0 #374a66;
 }
 
-/* 전체 기록 창 */
+.result-product{
+  width:100%;
+  max-width:295px;
+  padding:9px 18px;
+  border-radius:999px;
+  background:#f8d9c9;
+  border:2.5px solid #c9866b;
+  color:#2c1f24;
+  font-size:clamp(20px,3.8vw,28px);
+  line-height:1.15;
+  overflow-wrap:anywhere;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,0.55);
+}
+.result-card.is-lose .result-product{
+  background:#dce5f2;
+  border-color:#7d94b5;
+  color:#3a4b66;
+}
+
+/* 행운 메시지 */
+.result-message{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:14px 0 12px;
+  font-size:clamp(19px,3.5vw,26px);
+  color:#231d26;
+}
+.msg-star{
+  width:24px;
+  height:24px;
+  flex-shrink:0;
+}
+
+/* 확인 버튼 */
+.confirm-btn{
+  min-width:142px;
+  padding:8px 34px;
+  border-radius:999px;
+  border:3px solid #143673;
+  background:linear-gradient(180deg,#3998f3 0%,#1863bd 100%);
+  color:#fff;
+  font-size:23px;
+  text-shadow:0 2px 0 #103e7c;
+  box-shadow:0 4px 0 #103373, inset 0 2px 0 rgba(255,255,255,0.48);
+  transition:transform .08s, filter .12s;
+}
+.confirm-btn:hover{filter:brightness(1.08)}
+.confirm-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #103373}
+
+/* 가벼운 축하 꽃가루 */
+.confetti-layer{
+  position:absolute;
+  inset:-60px -40px;
+  overflow:hidden;
+  pointer-events:none;
+}
+.confetti{
+  position:absolute;
+  top:-10px;
+  width:9px;
+  height:14px;
+  border-radius:2px;
+  opacity:0;
+  animation:confettiFall 1.45s ease-out forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1}
+  85%{opacity:1}
+  100%{transform:translateY(380px) rotate(520deg);opacity:0}
+}
+@keyframes resultPop{
+  from{transform:scale(.76) translateY(16px);opacity:0}
+  to{transform:scale(1) translateY(0);opacity:1}
+}
+
+/* 전체 기록 모달 */
 .history-modal{
   position:fixed;
   inset:0;
@@ -456,420 +847,736 @@ details summary::-webkit-details-marker{display:none}
   display:none;
   align-items:center;
   justify-content:center;
-  padding:15px;
-  background:#061d4dcc;
+  padding:16px;
+  background:rgba(7,26,68,0.72);
 }
 .history-modal.show{display:flex}
 .history-box{
-  width:min(500px,100%);
+  width:min(520px,100%);
   max-height:80vh;
-  overflow:auto;
-  padding:20px;
-  background:#fff3d9;
-  border:5px solid #d5a84b;
+  display:flex;
+  flex-direction:column;
+  padding:18px;
+  background:var(--cream);
+  border:5px solid #d5a242;
   border-radius:18px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.45);
 }
-.history-box h2{text-align:center;margin-top:0}
-.full-history{display:grid;gap:8px}
-.close-history{width:100%;margin-top:15px}
+.history-box h2{
+  text-align:center;
+  margin:0 0 12px;
+  color:#14387d;
+  font-size:24px;
+}
+.full-history{
+  flex:1;
+  overflow:auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  padding-right:4px;
+}
+.full-history .history-row{
+  grid-template-columns:52px 44px minmax(0,1fr) auto;
+}
+.history-time{
+  font-size:11px;
+  color:#796f62;
+  white-space:nowrap;
+}
+.close-history-btn{
+  margin-top:14px;
+  width:100%;
+  padding:10px;
+  border-radius:10px;
+  border:2px solid #13397f;
+  background:#2261c4;
+  color:#fff;
+  font-size:17px;
+  box-shadow:0 3px 0 #0f2f6a;
+}
 
-/* 모바일 */
-@media(max-width:850px){
-  .main{grid-template-columns:1fr}
-  .sidebar{grid-template-columns:1fr 1fr}
-  .grid{grid-template-columns:repeat(16,minmax(0,1fr))}
+/* 태블릿 반응형 */
+@media(max-width:980px){
+  .header{
+    grid-template-columns:230px 1fr;
+  }
+  .top-prizes{
+    grid-column:1 / -1;
+    grid-template-columns:1fr 1fr;
+    max-width:680px;
+    width:100%;
+    margin:4px auto 0;
+  }
+  .main{
+    grid-template-columns:1fr;
+  }
+  .sidebar{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:start;
+  }
 }
-@media(max-width:520px){
-  body{padding:5px}
-  .board{padding:5px}
-  .header{grid-template-columns:1fr;gap:8px}
-  .brand{justify-content:center}
-  .characters{max-width:145px}
-  .brand-title{font-size:38px}
-  .brand-sub{font-size:10px}
-  .top-prizes{grid-template-columns:1fr 1fr}
-  .stats{font-size:11px;padding:8px 2px}
-  .stats strong{font-size:19px}
+
+/* 모바일 반응형 */
+@media(max-width:640px){
+  body{padding:6px}
+  .poster{padding:10px 8px 16px;border-width:3px;border-radius:12px}
+  .header{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:4px;
+    min-height:auto;
+  }
+  .characters svg{max-width:210px}
+  .brand-title{margin-bottom:6px}
+  .top-prizes{gap:5px}
+  .prize-col{gap:5px}
+  .top-prize{padding:4px 7px;font-size:11.5px;border-width:2px}
+  .stats{padding:7px 4px;margin:6px 0 9px;border-width:2.5px}
   .grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
-  .cell{font-size:14px}
+  .cell.opened{font-size:11px}
   .sidebar{grid-template-columns:1fr}
-  .bottom{gap:10px}
-  .bottom button{min-width:0;flex:1;font-size:13px;padding:12px 5px}
-  .result-card{padding:10px;border-width:5px}
-  .result-inner{padding:12px 5px}
+  .bottom{gap:12px;margin-top:14px}
+  .pill-btn{min-width:0;flex:1;padding:10px 10px;font-size:16px;gap:6px}
+  .corner-star{display:none}
+  .result-inner{padding:44px 14px 18px}
+  .card-star{width:30px;height:30px}
+  .card-star.left{left:8px;top:36px}
+  .card-star.right{right:8px;top:36px}
+  .result-main{gap:10px}
+  .full-history .history-row{grid-template-columns:46px 40px minmax(0,1fr)}
+  .history-time{display:none}
 }
 </style>
 </head>
-
 <body>
-<div class="app">
 
-<div class="main">
+<div class="poster">
+  <!-- 모서리 장식 5각 별 (사진 동일) -->
+  <svg class="corner-star cs-bl-big" viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffe135" stroke="#183a7a" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
+  <svg class="corner-star cs-bl-sm" viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M30 5 L37.5 21 L55 23 L42 35 L45.5 52.5 L30 44 L14.5 52.5 L18 35 L5 23 L22.5 21 Z" fill="#8fd3ff"/>
+  </svg>
+  <svg class="corner-star cs-br-sm" viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M30 5 L37.5 21 L55 23 L42 35 L45.5 52.5 L30 44 L14.5 52.5 L18 35 L5 23 L22.5 21 Z" fill="#8fd3ff"/>
+  </svg>
+  <svg class="corner-star cs-br-big" viewBox="0 0 60 60" aria-hidden="true">
+    <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffe135" stroke="#183a7a" stroke-width="2.5" stroke-linejoin="round"/>
+  </svg>
 
-<!-- 뽑기판 -->
-<section class="board">
+  <!-- 상단 헤더 -->
+  <header class="header">
+    <!-- 두 캐릭터 일러스트 -->
+    <div class="characters">
+      <svg viewBox="0 0 280 182" xmlns="http://www.w3.org/2000/svg" aria-label="신난 아이들 캐릭터">
+        <!-- 왼쪽 남자아이 -->
+        <g id="boy">
+          <!-- 뒷머리 -->
+          <path d="M22 92 C14 40 42 18 76 20 C110 22 128 45 122 96 L112 118 L30 118 Z" fill="#231c24" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 귀 -->
+          <ellipse cx="28" cy="96" rx="9" ry="12" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.5"/>
+          <ellipse cx="114" cy="95" rx="9" ry="12" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.5"/>
+          <!-- 얼굴 -->
+          <ellipse cx="71" cy="92" rx="43" ry="44" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.6"/>
+          <!-- 앞머리 -->
+          <path d="M27 83 C26 42 46 21 78 23 C106 25 120 46 117 82 C106 64 98 56 89 65 C84 53 74 52 67 66 C56 54 44 59 35 76 Z" fill="#231c24" stroke="#1a171f" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 볼터치 -->
+          <ellipse cx="44" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
+          <ellipse cx="101" cy="98" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
+          <!-- 눈썹 -->
+          <path d="M47 76 Q56 70 64 75" fill="none" stroke="#1a171f" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M84 74 Q92 69 99 74" fill="none" stroke="#1a171f" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- 눈 -->
+          <ellipse cx="56" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
+          <circle cx="57.4" cy="85" r="1.6" fill="#fff"/>
+          <ellipse cx="90" cy="86" rx="4.2" ry="5.2" fill="#1a171f"/>
+          <circle cx="91.4" cy="84" r="1.6" fill="#fff"/>
+          <!-- 입 (활짝 웃는 모양) -->
+          <path d="M62 103 Q77 101 87 102 Q85 120 74 120 C65 120 61 112 62 103 Z" fill="#cf4a49" stroke="#1a171f" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M66 115 Q75 111 82 115 Q79 119 74 119 C70 119 67 117 66 115 Z" fill="#f58d8a"/>
+          <!-- 빨간 셔츠 & 흰 카라 -->
+          <path d="M18 182 C20 144 36 130 57 128 L88 128 C110 130 124 146 128 182 Z" fill="#f0606f" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M51 129 L73 151 L94 129" fill="none" stroke="#fff6e6" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M51 129 L73 151 L94 129" fill="none" stroke="#1a171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 턱 옆에 대는 손 -->
+          <path d="M98 148 C96 136 99 117 103 112 C106 108 110 111 109 120 L111 112 C113 107 118 110 116 120 C119 114 123 117 120 126 C122 122 126 125 122 134 C119 144 113 152 105 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
+        </g>
 
-<header class="header">
+        <!-- 오른쪽 여자아이 -->
+        <g id="girl">
+          <!-- 단발 뒷머리 (끝이 살짝 바깥으로 뻗음) -->
+          <path d="M150 92 C148 36 172 19 207 20 C244 21 264 42 262 94 L270 128 C258 135 244 134 236 128 L174 128 C164 135 150 135 140 126 Z" fill="#231c24" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 얼굴 -->
+          <ellipse cx="206" cy="91" rx="41" ry="43" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.6"/>
+          <!-- 일자 앞머리 -->
+          <path d="M164 81 C164 40 183 22 208 22 C234 22 250 40 249 82 C239 70 232 61 224 66 C217 59 203 60 194 67 C184 58 175 65 164 81 Z" fill="#231c24" stroke="#1a171f" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 볼터치 -->
+          <ellipse cx="180" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
+          <ellipse cx="232" cy="100" rx="8" ry="5.5" fill="#f39d98" opacity="0.68"/>
+          <!-- 눈썹 -->
+          <path d="M180 76 Q188 71 195 75" fill="none" stroke="#1a171f" stroke-width="3" stroke-linecap="round"/>
+          <path d="M216 75 Q223 71 231 76" fill="none" stroke="#1a171f" stroke-width="3" stroke-linecap="round"/>
+          <!-- 눈 -->
+          <ellipse cx="188" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
+          <circle cx="189.4" cy="85" r="1.6" fill="#fff"/>
+          <ellipse cx="222" cy="87" rx="4.2" ry="5.2" fill="#1a171f"/>
+          <circle cx="223.4" cy="85" r="1.6" fill="#fff"/>
+          <!-- 입 (활짝 웃는 모양) -->
+          <path d="M194 103 Q206 101 218 103 C217 119 212 121 206 121 C199 121 195 117 194 103 Z" fill="#cf4a49" stroke="#1a171f" stroke-width="2.8" stroke-linejoin="round"/>
+          <path d="M198 115 Q206 111 214 115 Q211 119 206 119 C202 119 199 117 198 115 Z" fill="#f58d8a"/>
+          <!-- 노란 셔츠 & 흰 카라 -->
+          <path d="M153 182 C156 146 171 131 191 129 L222 129 C244 131 258 148 261 182 Z" fill="#f6cf45" stroke="#1a171f" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M185 130 L206 151 L227 130" fill="none" stroke="#fff9eb" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M185 130 L206 151 L227 130" fill="none" stroke="#1a171f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 왼손 검지 들기 -->
+          <path d="M148 152 C143 144 142 132 146 125 L146 107 C146 102 153 102 153 107 L153 123 C158 121 163 127 161 137 C160 145 156 152 148 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
+          <!-- 오른손 검지 들기 -->
+          <path d="M261 152 C267 145 268 132 264 125 L264 108 C264 103 257 103 257 108 L257 123 C252 121 247 127 249 137 C250 145 254 152 261 152 Z" fill="#fbd2b2" stroke="#1a171f" stroke-width="3.2" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
 
-<div class="brand">
-  <div class="characters">
-    <svg viewBox="0 0 200 135" xmlns="http://www.w3.org/2000/svg">
-      <!-- 왼쪽 캐릭터 -->
-      <path d="M8 57 Q2 7 52 7 Q96 7 88 66 L77 91 L14 90Z"
-      fill="#33212a" stroke="#171a29" stroke-width="4"/>
-      <ellipse cx="48" cy="53" rx="35" ry="39"
-      fill="#f4c5a2" stroke="#24202a" stroke-width="2"/>
-      <path d="M13 44 Q14 3 52 9 Q80 9 84 44 Q54 23 18 36Z"
-      fill="#30212a"/>
-      <path d="M25 52 Q33 46 39 53 M57 53 Q64 46 70 53"
-      stroke="#201a24" stroke-width="3" fill="none"/>
-      <circle cx="33" cy="55" r="2.5" fill="#201a24"/>
-      <circle cx="64" cy="55" r="2.5" fill="#201a24"/>
-      <path d="M42 69 Q51 79 62 68" stroke="#a8413c" stroke-width="3" fill="none"/>
-      <ellipse cx="23" cy="64" rx="6" ry="4" fill="#ed928a"/>
-      <ellipse cx="74" cy="64" rx="6" ry="4" fill="#ed928a"/>
-      <path d="M5 128 Q8 91 29 87 L68 87 Q91 92 97 135 H2Z"
-      fill="#ed6576" stroke="#201b29" stroke-width="3"/>
-      <path d="M27 90 L48 113 L68 90" fill="none" stroke="#ffe6d4" stroke-width="4"/>
-      <!-- 오른쪽 캐릭터 -->
-      <path d="M105 53 Q105 6 148 8 Q192 8 190 58 L177 91 L112 90Z"
-      fill="#30212a" stroke="#171a29" stroke-width="4"/>
-      <ellipse cx="147" cy="53" rx="34" ry="39"
-      fill="#f4c5a2" stroke="#24202a" stroke-width="2"/>
-      <path d="M114 42 Q113 7 150 10 Q182 10 185 43 Q153 24 119 34Z"
-      fill="#30212a"/>
-      <path d="M122 52 Q130 46 136 53 M153 53 Q160 46 168 53"
-      stroke="#201a24" stroke-width="3" fill="none"/>
-      <circle cx="130" cy="55" r="2.5" fill="#201a24"/>
-      <circle cx="161" cy="55" r="2.5" fill="#201a24"/>
-      <path d="M139 69 Q148 79 158 68" stroke="#a8413c" stroke-width="3" fill="none"/>
-      <ellipse cx="119" cy="64" rx="6" ry="4" fill="#ed928a"/>
-      <ellipse cx="175" cy="64" rx="6" ry="4" fill="#ed928a"/>
-      <path d="M103 128 Q107 91 128 87 L166 87 Q192 92 198 135 H100Z"
-      fill="#f1d05b" stroke="#201b29" stroke-width="3"/>
-      <path d="M127 90 L148 113 L169 90" fill="none" stroke="#fff3d8" stroke-width="4"/>
-      <path d="M91 9 L97 1 L103 9 L111 14 L103 19 L97 27 L91 19 L83 14Z"
-      fill="#ffe33b" stroke="white" stroke-width="2"/>
-    </svg>
+    <!-- 타이틀 & 말풍선 -->
+    <div class="title-wrap">
+      <h1 class="brand-title">
+        <span class="title-line1">추억의</span>
+        <span class="title-line2">뽑기판</span>
+      </h1>
+      <div class="brand-sub">두근두근! 행운의 주인공은?</div>
+    </div>
+
+    <!-- 상단 2열 당첨 상품 배지 -->
+    <div class="top-prizes" id="topPrizes"></div>
+  </header>
+
+  <!-- 전체 너비 현황 바 -->
+  <div class="stats">
+    <div>전체 <strong id="total">400</strong>칸</div>
+    <div>남은 칸 <strong id="remaining">400</strong>칸</div>
+    <div>뽑은 칸 <strong id="opened">0</strong>칸</div>
   </div>
 
-  <div>
-    <div class="brand-title"><span>추억의</span><br>뽑기판</div>
-    <div class="brand-sub">두근두근! 행운의 주인공은?</div>
-  </div>
-</div>
+  <!-- 메인 (20×20 뽑기판 + 오른쪽 설정/기록 패널) -->
+  <div class="main">
+    <section class="board-wrap">
+      <div class="grid" id="grid"></div>
+    </section>
 
-<div class="top-prizes" id="topPrizes"></div>
-
-</header>
-
-<div class="stats">
-  <div>전체 <strong id="total">400</strong>칸</div>
-  <div>남은 칸 <strong id="remaining">400</strong>칸</div>
-  <div>뽑은 칸 <strong id="opened">0</strong>칸</div>
-</div>
-
-<div class="grid" id="grid"></div>
-
-</section>
-
-<!-- 오른쪽 설정 및 기록 -->
-<aside class="sidebar">
-
-<section class="panel">
-  <div class="panel-title">
-    <details id="settings" style="width:100%">
-      <summary class="settings-toggle">
-        <span>⚙ 뽑기판 설정</span>
-        <span class="arrow">▼</span>
-      </summary>
-
-      <div class="settings-content">
-        <p class="description">
-          등수별 당첨 상품과 수량을<br>수정할 수 있습니다!
-        </p>
-
-        <div id="editor"></div>
-
-        <button class="btn purple apply" id="applyBtn">
-          수량 적용 및<br>새 뽑기판 만들기
+    <aside class="sidebar">
+      <!-- 뽑기판 설정 (열고 닫기 가능) -->
+      <section class="panel">
+        <button
+          type="button"
+          class="settings-toggle-btn"
+          id="settingsToggle"
+          aria-expanded="true"
+          aria-controls="settingsCollapse"
+        >
+          <span class="st-left">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#1c2544" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+            <span>뽑기판 설정</span>
+          </span>
+          <span class="st-badge">
+            <span id="toggleText">접기</span>
+            <span class="st-arrow">▲</span>
+          </span>
         </button>
-      </div>
-    </details>
+
+        <div class="settings-collapse" id="settingsCollapse">
+          <div class="settings-inner">
+            <div class="panel-body">
+              <p class="description">
+                등수별 당첨 상품과 수량을<br>수정할 수 있습니다!
+              </p>
+
+              <div class="editor-col-head">
+                <span>등수</span>
+                <span>상품명</span>
+                <span>수량</span>
+              </div>
+
+              <div class="editor-list" id="editor"></div>
+
+              <div class="count-summary" id="countSummary">
+                당첨 <strong>28</strong>개 · 꽝 372개 (총 400칸)
+              </div>
+
+              <button type="button" class="apply-btn" id="applyBtn">
+                수량 적용 및<br>새 뽑기판 만들기
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 최근 추첨 기록 -->
+      <section class="panel">
+        <div class="panel-head">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#1c2544" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15.5 14"></polyline>
+          </svg>
+          <span>최근 추첨 기록</span>
+        </div>
+        <div class="panel-body">
+          <div class="history-list" id="history"></div>
+          <button type="button" class="more-btn" id="moreBtn">더보기 ▼</button>
+        </div>
+      </section>
+    </aside>
   </div>
-</section>
 
-<section class="panel">
-  <div class="panel-title">◷ 최근 추첨 기록</div>
-  <div class="panel-body">
-    <div class="history-list" id="history"></div>
-    <button class="more" id="moreBtn">더보기 ▼</button>
+  <!-- 하단 버튼 -->
+  <div class="bottom">
+    <button type="button" class="pill-btn blue" id="historyBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <circle cx="4" cy="6" r="1.2" fill="currentColor"></circle>
+        <circle cx="4" cy="12" r="1.2" fill="currentColor"></circle>
+        <circle cx="4" cy="18" r="1.2" fill="currentColor"></circle>
+      </svg>
+      <span>추첨 기록 보기</span>
+    </button>
+
+    <button type="button" class="pill-btn red" id="resetBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+        <polyline points="21 3 21 8 16 8"></polyline>
+      </svg>
+      <span>전체 초기화</span>
+    </button>
   </div>
-</section>
-
-</aside>
 </div>
 
-<div class="bottom">
-  <button class="btn" id="historyBtn">☷ 추첨 기록 보기</button>
-  <button class="btn red" id="resetBtn">↻ 전체 초기화</button>
-</div>
-
-</div>
-
-<!-- 당첨 결과 -->
-<div class="overlay" id="overlay">
-  <div class="result-card">
+<!-- 가운데 당첨 결과 팝업 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="resultRank">
+  <div class="result-card" id="resultCard">
+    <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
     <div class="result-inner">
-      <div class="ribbon">축하합니다!</div>
-
-      <div class="result-stars">
-        <span>★</span><span>★</span>
+      <!-- 아치형 분홍 리본 배너 -->
+      <div class="ribbon-wrap" id="ribbonWrap">
+        <svg viewBox="0 0 460 105" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- 뒷 리본 꼬리 -->
+          <path d="M10 34 L78 24 L82 78 L14 88 L30 61 Z" fill="#e5658e" stroke="#241b25" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M450 34 L382 24 L378 78 L446 88 L430 61 Z" fill="#e5658e" stroke="#241b25" stroke-width="4" stroke-linejoin="round"/>
+          <!-- 접힌 그림자 -->
+          <path d="M78 65 L64 78 L82 78 Z" fill="#a8355b" stroke="#241b25" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M382 65 L396 78 L378 78 Z" fill="#a8355b" stroke="#241b25" stroke-width="3" stroke-linejoin="round"/>
+          <!-- 메인 아치형 리본 -->
+          <path d="M62 24 Q230 -8 398 24 L390 78 Q230 48 70 78 Z" fill="#f37fa4" stroke="#241b25" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M72 30 Q230 1 388 30" fill="none" stroke="#ffaac5" stroke-width="4" stroke-linecap="round"/>
+          <!-- 리본 문구 -->
+          <text
+            id="ribbonText"
+            x="230"
+            y="54"
+            text-anchor="middle"
+            font-family="'Black Han Sans', sans-serif"
+            font-size="40"
+            fill="#ffffff"
+            stroke="#241b25"
+            stroke-width="7"
+            paint-order="stroke fill"
+            letter-spacing="1"
+          >축하합니다!</text>
+        </svg>
       </div>
 
+      <!-- 양옆 노란 별 -->
+      <svg class="card-star left" id="starLeft" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffcf33" stroke="#241b25" stroke-width="3.6" stroke-linejoin="round"/>
+      </svg>
+      <svg class="card-star right" id="starRight" viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffcf33" stroke="#241b25" stroke-width="3.6" stroke-linejoin="round"/>
+      </svg>
+
+      <!-- 중앙 아이콘 + 등수 + 상품명 -->
       <div class="result-main">
-        <div class="result-thumb">👍</div>
-        <div class="result-rank" id="resultRank">
-          1등 <small>당첨!</small>
+        <div class="result-thumb-box" id="resultIcon"></div>
+        <div class="result-info">
+          <div class="result-rank" id="resultRank">
+            <span class="result-rank-num">1등</span>
+            <span class="result-rank-label">당첨!</span>
+          </div>
+          <div class="result-product" id="resultProduct">아이패드</div>
         </div>
       </div>
 
-      <div class="result-product" id="resultProduct">
-        아이패드
+      <!-- 하단 응원 문구 -->
+      <div class="result-message" id="resultMessage">
+        <svg class="msg-star" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffca28"/>
+        </svg>
+        <span id="resultMsgText">행운을 드려요!</span>
+        <svg class="msg-star" viewBox="0 0 60 60" aria-hidden="true">
+          <path d="M30 4 L37.8 20.5 L56 22.8 L42.6 35.3 L46.1 53.3 L30 44.5 L13.9 53.3 L17.4 35.3 L4 22.8 L22.2 20.5 Z" fill="#ffca28"/>
+        </svg>
       </div>
 
-      <div class="result-message">
-        <span>★</span> 행운을 드려요! <span>★</span>
-      </div>
-
-      <button class="confirm" id="confirmBtn">확인</button>
+      <button type="button" class="confirm-btn" id="confirmBtn">확인</button>
     </div>
   </div>
 </div>
 
-<!-- 전체 기록 -->
-<div class="history-modal" id="historyModal">
+<!-- 전체 기록 모달 -->
+<div class="history-modal" id="historyModal" role="dialog" aria-modal="true">
   <div class="history-box">
     <h2>추첨 기록</h2>
     <div class="full-history" id="fullHistory"></div>
-    <button class="btn close-history" id="closeHistory">닫기</button>
+    <button type="button" class="close-history-btn" id="closeHistory">닫기</button>
   </div>
 </div>
 
 <script>
-const KEY='memory-draw-v2';
-const SIZE=400;
-const RANKS=['1등','2등','3등','4등','5등','6등','7등'];
-
-const DEFAULT_PRODUCTS=[
-  '아이패드','에어팟 프로','치킨세트',
-  '커피 쿠폰','인형','텀블러','간식세트'
+const KEY = 'memory-draw-v3';
+const SIZE = 400;
+const RANKS = ['1등', '2등', '3등', '4등', '5등', '6등', '7등'];
+const DEFAULT_PRODUCTS = [
+  '아이패드', '에어팟 프로', '치킨세트',
+  '커피 쿠폰', '인형', '텀블러', '간식세트'
 ];
-const DEFAULT_COUNTS=[1,2,3,4,5,6,7];
+const DEFAULT_COUNTS = [1, 2, 3, 4, 5, 6, 7];
 
-let products=[...DEFAULT_PRODUCTS];
-let counts=[...DEFAULT_COUNTS];
-let tickets=[];
-let history=[];
-let showAll=false;
+/* 큰 따봉(당첨) / 아쉬운 손(꽝) SVG */
+const WIN_ICON_SVG = `
+<svg viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <!-- 빛나는 효과선 3개 -->
+  <path d="M18 32 L32 39 M24 14 L38 25 M43 6 L48 21" stroke="#f2a921" stroke-width="5.5" stroke-linecap="round"/>
+  <!-- 따봉 손 -->
+  <g transform="translate(8,8) rotate(-8 56 56)">
+    <path d="M12 50 C12 43 18 39 27 39 L34 39 C35 28 36 10 47 8 C56 6 58 17 56 28 L54 37 L80 37 C89 37 93 44 89 52 C93 57 92 65 87 70 C89 76 87 83 80 86 C81 92 76 96 68 96 L28 96 C16 96 10 88 10 77 L10 54 Z" fill="#ffdf33" stroke="#221922" stroke-width="5.5" stroke-linejoin="round"/>
+    <!-- 소매/손등 라인 -->
+    <path d="M10 53 L30 53 L30 94 L18 94 C13 91 10 84 10 77 Z" fill="#ffea6d" stroke="#221922" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- 접힌 손가락 구분선 -->
+    <path d="M58 51 L86 51 M58 66 L85 66 M58 81 L79 81" stroke="#221922" stroke-width="4.5" stroke-linecap="round"/>
+    <!-- 하이라이트 & 음영 -->
+    <path d="M44 17 C47 16 48 20 47 29" fill="none" stroke="#fff8c4" stroke-width="4" stroke-linecap="round"/>
+    <path d="M38 43 C46 43 49 51 47 59" fill="none" stroke="#e99f12" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>`;
 
-const $=id=>document.getElementById(id);
+const LOSE_ICON_SVG = `
+<svg viewBox="0 0 130 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <g transform="translate(8,4) rotate(8 56 56)">
+    <path d="M12 68 C12 75 18 79 27 79 L34 79 C35 90 36 108 47 110 C56 112 58 101 56 90 L54 81 L80 81 C89 81 93 74 89 66 C93 61 92 53 87 48 C89 42 87 35 80 32 C81 26 76 22 68 22 L28 22 C16 22 10 30 10 41 L10 64 Z" fill="#bccce3" stroke="#2c3a54" stroke-width="5.5" stroke-linejoin="round"/>
+    <path d="M10 65 L30 65 L30 24 L18 24 C13 27 10 34 10 41 Z" fill="#d3dff0" stroke="#2c3a54" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M58 67 L86 67 M58 52 L85 52 M58 37 L79 37" stroke="#2c3a54" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+</svg>`;
 
-function shuffle(arr){
-  for(let i=arr.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [arr[i],arr[j]]=[arr[j],arr[i]];
+let products = [...DEFAULT_PRODUCTS];
+let counts = [...DEFAULT_COUNTS];
+let tickets = [];
+let history = [];
+let showAll = false;
+let settingsOpen = true; // 기본 펼침 (사진과 동일), 버튼으로 열고 닫기 가능
+
+const $ = id => document.getElementById(id);
+
+function rankIndex(rank) {
+  return RANKS.indexOf(rank);
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
 }
 
-function save(){
-  localStorage.setItem(KEY,JSON.stringify({
-    products,counts,tickets,history
-  }));
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      products, counts, tickets, history, settingsOpen
+    }));
+  } catch (e) {
+    /* 저장소가 제한된 환경에서도 동작 */
+  }
 }
 
-function load(){
-  try{
-    const data=JSON.parse(localStorage.getItem(KEY));
-    if(!data||data.tickets?.length!==SIZE)return false;
-    if(data.products?.length!==7||data.counts?.length!==7)return false;
-
-    products=data.products;
-    counts=data.counts;
-    tickets=data.tickets;
-    history=data.history||[];
+function load() {
+  try {
+    const data = JSON.parse(localStorage.getItem(KEY));
+    if (!data || !Array.isArray(data.tickets) || data.tickets.length !== SIZE) return false;
+    if (!Array.isArray(data.products) || data.products.length !== 7) return false;
+    if (!Array.isArray(data.counts) || data.counts.length !== 7) return false;
+    products = data.products;
+    counts = data.counts;
+    tickets = data.tickets;
+    history = Array.isArray(data.history) ? data.history : [];
+    if (typeof data.settingsOpen === 'boolean') settingsOpen = data.settingsOpen;
     return true;
-  }catch(e){return false}
+  } catch (e) {
+    return false;
+  }
 }
 
-/* 새 뽑기판 */
-function createBoard(){
-  tickets=[];
-
-  counts.forEach((count,i)=>{
-    for(let n=0;n<count;n++){
+/* 새 뽑기판 생성 */
+function createBoard() {
+  tickets = [];
+  counts.forEach((count, i) => {
+    for (let n = 0; n < count; n++) {
       tickets.push({
-        rank:RANKS[i],
-        product:products[i],
-        opened:false
+        rank: RANKS[i],
+        product: products[i],
+        opened: false
       });
     }
   });
-
-  while(tickets.length<SIZE){
+  while (tickets.length < SIZE) {
     tickets.push({
-      rank:'꽝',
-      product:'꽝',
-      opened:false
+      rank: '꽝',
+      product: '꽝',
+      opened: false
     });
   }
-
   shuffle(tickets);
-  history=[];
-  showAll=false;
+  history = [];
+  showAll = false;
   save();
   renderAll();
 }
 
-/* 상품 표시 */
-function renderTop(){
-  const box=$('topPrizes');
-  box.innerHTML='';
+/* 설정 패널 열고 닫기 */
+function applySettingsOpenState() {
+  const toggleBtn = $('settingsToggle');
+  const collapse = $('settingsCollapse');
+  const text = $('toggleText');
+  toggleBtn.setAttribute('aria-expanded', String(settingsOpen));
+  toggleBtn.classList.toggle('is-collapsed', !settingsOpen);
+  collapse.classList.toggle('is-collapsed', !settingsOpen);
+  text.textContent = settingsOpen ? '접기' : '열기';
+}
 
-  RANKS.forEach((rank,i)=>{
-    const row=document.createElement('div');
-    row.className='top-prize';
+$('settingsToggle').addEventListener('click', () => {
+  settingsOpen = !settingsOpen;
+  applySettingsOpenState();
+  save();
+});
 
-    const b=document.createElement('b');
-    b.textContent=rank;
+/* 상단 2열 당첨 상품 배지 */
+function renderTop() {
+  const box = $('topPrizes');
+  box.innerHTML = '';
 
-    const name=document.createElement('span');
-    name.textContent=products[i];
+  const leftCol = document.createElement('div');
+  leftCol.className = 'prize-col';
+  const rightCol = document.createElement('div');
+  rightCol.className = 'prize-col';
 
-    const star=document.createElement('span');
-    star.className='star';
-    star.textContent='★';
+  RANKS.forEach((rank, i) => {
+    const pill = document.createElement('div');
+    pill.className = 'top-prize';
 
-    row.append(b,name,star);
+    const rk = document.createElement('b');
+    rk.className = `rk-${i + 1}`;
+    rk.textContent = rank;
+
+    const starL = document.createElement('span');
+    starL.className = `tp-star-l rk-${i + 1}`;
+    starL.textContent = '★';
+
+    const name = document.createElement('span');
+    name.className = 'tp-name';
+    name.textContent = products[i];
+
+    const starR = document.createElement('span');
+    starR.className = `tp-star-r ${i % 2 === 0 ? 'rk-1' : 'rk-2'}`;
+    starR.textContent = '★';
+
+    pill.append(rk, starL, name, starR);
+
+    if (i < 4) leftCol.appendChild(pill);
+    else rightCol.appendChild(pill);
+  });
+
+  box.append(leftCol, rightCol);
+}
+
+/* 설정 입력란 렌더링 */
+function updateCountSummary() {
+  const countInputs = [...document.querySelectorAll('[data-count]')];
+  let sum = 0;
+  let invalid = false;
+
+  countInputs.forEach(el => {
+    const raw = el.value.trim();
+    const num = Number(raw);
+    if (raw === '' || Number.isNaN(num) || num < 0 || !Number.isInteger(num)) {
+      invalid = true;
+    } else {
+      sum += num;
+    }
+  });
+
+  const summary = $('countSummary');
+  if (invalid) {
+    summary.classList.add('is-over');
+    summary.textContent = '수량은 0 이상의 정수로 입력해주세요.';
+  } else if (sum > SIZE) {
+    summary.classList.add('is-over');
+    summary.textContent = `당첨 합계 ${sum}개! (최대 ${SIZE}개 초과)`;
+  } else {
+    summary.classList.remove('is-over');
+    summary.innerHTML = `당첨 <strong>${sum}</strong>개 · 꽝 ${SIZE - sum}개 (총 ${SIZE}칸)`;
+  }
+}
+
+function renderEditor() {
+  const box = $('editor');
+  box.innerHTML = '';
+
+  RANKS.forEach((rank, i) => {
+    const row = document.createElement('div');
+    row.className = 'editor-row';
+
+    const tag = document.createElement('div');
+    tag.className = `rank-tag bg-rk-${i + 1}`;
+    tag.textContent = rank;
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'name-input';
+    nameInput.value = products[i];
+    nameInput.dataset.product = i;
+    nameInput.placeholder = '상품명';
+    nameInput.setAttribute('aria-label', `${rank} 상품명`);
+
+    const countBox = document.createElement('label');
+    countBox.className = 'count-box';
+
+    const countInput = document.createElement('input');
+    countInput.type = 'number';
+    countInput.className = 'count-input';
+    countInput.min = '0';
+    countInput.max = String(SIZE);
+    countInput.step = '1';
+    countInput.value = counts[i];
+    countInput.dataset.count = i;
+    countInput.setAttribute('aria-label', `${rank} 수량`);
+    countInput.addEventListener('input', updateCountSummary);
+
+    const unit = document.createElement('span');
+    unit.textContent = '개';
+
+    countBox.append(countInput, unit);
+    row.append(tag, nameInput, countBox);
     box.appendChild(row);
   });
+
+  updateCountSummary();
 }
 
-/* 설정 */
-function renderEditor(){
-  const box=$('editor');
-  box.innerHTML='';
-
-  RANKS.forEach((rank,i)=>{
-    const row=document.createElement('div');
-    row.className='editor-row';
-
-    const tag=document.createElement('div');
-    tag.className='rank';
-    if(i===1||i===5)tag.classList.add('r2');
-    if(i===2||i===4)tag.classList.add('r3');
-    tag.textContent=rank;
-
-    const input=document.createElement('input');
-    input.value=products[i];
-    input.dataset.product=i;
-    input.placeholder='상품명';
-
-    row.append(tag,input);
-
-    const countRow=document.createElement('div');
-    countRow.className='count-row';
-    countRow.append('당첨 수량');
-
-    const countInput=document.createElement('input');
-    countInput.type='number';
-    countInput.min='0';
-    countInput.max='400';
-    countInput.value=counts[i];
-    countInput.dataset.count=i;
-
-    countRow.append(countInput,'개');
-    box.append(row,countRow);
-  });
+/* 통계 갱신 */
+function renderStats() {
+  const opened = tickets.filter(t => t.opened).length;
+  $('total').textContent = SIZE;
+  $('remaining').textContent = SIZE - opened;
+  $('opened').textContent = opened;
 }
 
-/* 통계 */
-function renderStats(){
-  const opened=tickets.filter(t=>t.opened).length;
-  $('total').textContent=SIZE;
-  $('remaining').textContent=SIZE-opened;
-  $('opened').textContent=opened;
-}
-
-/* 뽑기판 */
-function renderGrid(){
-  const grid=$('grid');
-  grid.innerHTML='';
-
-  tickets.forEach((t,i)=>{
-    const btn=document.createElement('button');
-    btn.className='cell';
-    btn.type='button';
-
-    if(t.opened){
-      btn.disabled=true;
-      btn.classList.add('opened');
-      if(t.rank==='꽝'){
-        btn.classList.add('lose');
-        btn.textContent='꽝';
-      }else{
-        btn.classList.add('prize');
-        btn.textContent=t.rank;
-      }
-    }else{
-      btn.textContent='👍';
-      btn.setAttribute('aria-label',(i+1)+'번 칸');
-      btn.addEventListener('click',()=>draw(i));
+/* 개별 칸 표시 갱신 */
+function applyCellState(btn, t, i) {
+  if (t.opened) {
+    btn.disabled = true;
+    btn.classList.add('opened');
+    if (t.rank === '꽝') {
+      btn.classList.add('lose');
+      btn.textContent = '꽝';
+      btn.setAttribute('aria-label', `${i + 1}번 칸 결과: 꽝`);
+    } else {
+      btn.classList.add('prize');
+      btn.textContent = t.rank;
+      btn.setAttribute('aria-label', `${i + 1}번 칸 결과: ${t.rank} ${t.product}`);
     }
+  } else {
+    btn.textContent = '';
+    btn.setAttribute('aria-label', `${i + 1}번 칸 뽑기`);
+  }
+}
 
+/* 뽑기판 전체 생성 */
+function renderGrid() {
+  const grid = $('grid');
+  grid.innerHTML = '';
+
+  tickets.forEach((t, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cell';
+    btn.dataset.index = i;
+    applyCellState(btn, t, i);
+    if (!t.opened) {
+      btn.addEventListener('click', () => draw(i));
+    }
     grid.appendChild(btn);
   });
 }
 
-/* 최근 기록 */
-function renderHistory(){
-  const box=$('history');
-  box.innerHTML='';
+/* 기록 행 만들기 */
+function createHistoryRow(item, includeTime = false) {
+  const row = document.createElement('div');
+  row.className = 'history-row';
 
-  if(!history.length){
-    box.innerHTML='<div class="empty">아직 추첨 기록이 없습니다.</div>';
-    $('moreBtn').style.display='none';
+  const no = document.createElement('span');
+  no.className = 'history-no';
+  no.textContent = `${item.no}번`;
+
+  const rank = document.createElement('span');
+  const idx = rankIndex(item.rank);
+  rank.className = idx >= 0 ? `history-rank bg-rk-${idx + 1}` : 'history-rank';
+  if (idx < 0) {
+    rank.style.background = '#e1e8f2';
+    rank.style.color = '#5c6e8a';
+  }
+  rank.textContent = item.rank;
+
+  const product = document.createElement('span');
+  product.className = 'history-product';
+  product.textContent = item.product;
+
+  row.append(no, rank, product);
+
+  if (includeTime) {
+    const time = document.createElement('span');
+    time.className = 'history-time';
+    time.textContent = item.time || '';
+    row.appendChild(time);
+  }
+  return row;
+}
+
+/* 최근 추첨 기록 */
+function renderHistory() {
+  const box = $('history');
+  box.innerHTML = '';
+
+  if (!history.length) {
+    box.innerHTML = '<div class="empty">아직 추첨 기록이 없습니다.</div>';
+    $('moreBtn').style.display = 'none';
     return;
   }
 
-  const items=history.slice().reverse();
-  const visible=showAll?items:items.slice(0,5);
+  const items = history.slice().reverse();
+  const visible = showAll ? items : items.slice(0, 5);
+  visible.forEach(item => box.appendChild(createHistoryRow(item)));
 
-  visible.forEach(item=>{
-    const row=document.createElement('div');
-    row.className='history-row';
-
-    const no=document.createElement('span');
-    no.textContent=item.no+'번';
-
-    const rank=document.createElement('span');
-    rank.className='history-rank';
-    rank.textContent=item.rank;
-
-    const product=document.createElement('span');
-    product.className='history-product';
-    product.textContent=item.product;
-
-    row.append(no,rank,product);
-    box.appendChild(row);
-  });
-
-  $('moreBtn').style.display=items.length>5?'block':'none';
-  $('moreBtn').textContent=showAll?'접기 ▲':'더보기 ▼';
+  const moreBtn = $('moreBtn');
+  moreBtn.style.display = items.length > 5 ? 'block' : 'none';
+  moreBtn.textContent = showAll ? '접기 ▲' : '더보기 ▼';
 }
 
-function renderAll(){
+function renderAll() {
+  applySettingsOpenState();
   renderTop();
   renderEditor();
   renderGrid();
@@ -877,127 +1584,167 @@ function renderAll(){
   renderHistory();
 }
 
-/* 추첨 */
-function draw(i){
-  const t=tickets[i];
-  if(!t||t.opened)return;
+/* 당첨 축하 꽃가루 */
+function spawnConfetti() {
+  const layer = $('confettiLayer');
+  layer.innerHTML = '';
+  const colors = ['#ff5f57', '#ffdf33', '#3698f5', '#ff7fb0', '#58d68d', '#ff9f43'];
+  for (let i = 0; i < 24; i++) {
+    const dot = document.createElement('span');
+    dot.className = 'confetti';
+    dot.style.left = `${Math.random() * 100}%`;
+    dot.style.background = colors[i % colors.length];
+    dot.style.animationDelay = `${Math.random() * 0.25}s`;
+    dot.style.animationDuration = `${1.1 + Math.random() * 0.6}s`;
+    layer.appendChild(dot);
+  }
+}
 
-  t.opened=true;
+/* 추첨 실행 */
+function draw(i) {
+  const t = tickets[i];
+  if (!t || t.opened) return;
 
+  t.opened = true;
   history.push({
-    no:i+1,
-    rank:t.rank,
-    product:t.product,
-    time:new Date().toLocaleString('ko-KR')
+    no: i + 1,
+    rank: t.rank,
+    product: t.product,
+    time: new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
   });
 
   save();
-  renderGrid();
+
+  // 클릭한 칸만 즉시 갱신 (깜빡임 방지)
+  const cellBtn = document.querySelector(`.cell[data-index="${i}"]`);
+  if (cellBtn) applyCellState(cellBtn, t, i);
+
   renderStats();
   renderHistory();
 
-  $('resultRank').innerHTML=
-    t.rank==='꽝'?'꽝 <small>당첨!</small>':
-    t.rank+' <small>당첨!</small>';
+  const isLose = t.rank === '꽝';
+  const card = $('resultCard');
+  card.classList.toggle('is-lose', isLose);
 
-  $('resultProduct').textContent=t.product;
+  $('ribbonText').textContent = isLose ? '아쉽네요!' : '축하합니다!';
+  $('starLeft').style.visibility = isLose ? 'hidden' : 'visible';
+  $('starRight').style.visibility = isLose ? 'hidden' : 'visible';
+  $('resultIcon').innerHTML = isLose ? LOSE_ICON_SVG : WIN_ICON_SVG;
 
-  $('resultRank').style.color=
-    t.rank==='꽝'?'#62748e':'#e84935';
+  const rankBox = $('resultRank');
+  rankBox.innerHTML = '';
+  const rNum = document.createElement('span');
+  rNum.className = 'result-rank-num';
+  rNum.textContent = t.rank;
+  const rLabel = document.createElement('span');
+  rLabel.className = 'result-rank-label';
+  rLabel.textContent = isLose ? '!' : '당첨!';
+  rankBox.append(rNum, rLabel);
 
-  $('resultProduct').style.background=
-    t.rank==='꽝'?'#e5e9ee':'#f9d8cb';
+  $('resultProduct').textContent = isLose ? '다음 기회에!' : t.product;
+  $('resultMsgText').textContent = isLose ? '다시 한번 도전해 보세요!' : '행운을 드려요!';
+
+  if (isLose) {
+    $('confettiLayer').innerHTML = '';
+  } else {
+    spawnConfetti();
+  }
 
   $('overlay').classList.add('show');
 }
 
-/* 결과창 */
-function closeResult(){
+/* 당첨 결과창 닫기 */
+function closeResult() {
   $('overlay').classList.remove('show');
 }
-$('confirmBtn').onclick=closeResult;
-$('overlay').addEventListener('click',e=>{
-  if(e.target===$('overlay'))closeResult();
+$('confirmBtn').addEventListener('click', closeResult);
+$('overlay').addEventListener('click', e => {
+  if (e.target === $('overlay')) closeResult();
 });
 
-/* 상품 및 수량 수정 */
-$('applyBtn').onclick=()=>{
-  const p=[...document.querySelectorAll('[data-product]')]
-    .map(el=>el.value.trim());
+/* 상품명 & 수량 적용 및 새 뽑기판 생성 */
+$('applyBtn').addEventListener('click', () => {
+  const newProducts = [...document.querySelectorAll('[data-product]')]
+    .map(el => el.value.trim());
 
-  const c=[...document.querySelectorAll('[data-count]')]
-    .map(el=>Math.floor(Number(el.value)||0));
+  const rawCounts = [...document.querySelectorAll('[data-count]')]
+    .map(el => el.value.trim());
 
-  if(p.some(x=>!x)){
-    alert('상품명을 모두 입력해주세요.');
+  if (newProducts.some(p => !p)) {
+    alert('당첨 상품명을 모두 입력해주세요.');
     return;
   }
 
-  if(c.some(x=>x<0)||c.reduce((a,b)=>a+b,0)>SIZE){
-    alert('당첨 수량은 400개를 초과할 수 없습니다.');
+  if (rawCounts.some(v => v === '' || !Number.isInteger(Number(v)) || Number(v) < 0)) {
+    alert('당첨 수량은 0 이상의 정수로 입력해주세요.');
     return;
   }
 
-  if(!confirm('설정을 적용하고 새 뽑기판을 만들까요? 기존 기록은 초기화됩니다.'))return;
+  const newCounts = rawCounts.map(Number);
+  const totalCount = newCounts.reduce((a, b) => a + b, 0);
+  if (totalCount > SIZE) {
+    alert(`당첨 수량 합계가 ${SIZE}개를 초과할 수 없습니다. (현재 ${totalCount}개)`);
+    return;
+  }
 
-  products=p;
-  counts=c;
+  if (!confirm('설정을 적용하고 새 뽑기판을 만들까요? 기존 기록은 초기화됩니다.')) return;
+
+  products = newProducts;
+  counts = newCounts;
+  settingsOpen = false; // 적용 후 깔끔하게 접기 (언제든 다시 열 수 있음)
   createBoard();
-  $('settings').open=false;
   alert('새 뽑기판이 준비되었습니다!');
-};
+});
 
-/* 기록 더보기 */
-$('moreBtn').onclick=()=>{
-  showAll=!showAll;
+/* 최근 기록 더보기 / 접기 */
+$('moreBtn').addEventListener('click', () => {
+  showAll = !showAll;
   renderHistory();
-};
+});
 
-/* 전체 기록 */
-function openHistory(){
-  const box=$('fullHistory');
-  box.innerHTML='';
+/* 전체 추첨 기록 모달 */
+function openHistory() {
+  const box = $('fullHistory');
+  box.innerHTML = '';
 
-  if(!history.length){
-    box.innerHTML='<div class="empty">추첨 기록이 없습니다.</div>';
-  }else{
-    history.slice().reverse().forEach(item=>{
-      const row=document.createElement('div');
-      row.className='history-row';
-
-      const no=document.createElement('span');
-      no.textContent=item.no+'번';
-
-      const rank=document.createElement('span');
-      rank.className='history-rank';
-      rank.textContent=item.rank;
-
-      const product=document.createElement('span');
-      product.className='history-product';
-      product.textContent=item.product;
-
-      row.append(no,rank,product);
-      box.appendChild(row);
+  if (!history.length) {
+    box.innerHTML = '<div class="empty">추첨 기록이 없습니다.</div>';
+  } else {
+    history.slice().reverse().forEach(item => {
+      box.appendChild(createHistoryRow(item, true));
     });
   }
-
   $('historyModal').classList.add('show');
 }
-$('historyBtn').onclick=openHistory;
-$('closeHistory').onclick=()=>{
+$('historyBtn').addEventListener('click', openHistory);
+$('closeHistory').addEventListener('click', () => {
   $('historyModal').classList.remove('show');
-};
+});
+$('historyModal').addEventListener('click', e => {
+  if (e.target === $('historyModal')) $('historyModal').classList.remove('show');
+});
 
-/* 초기화 */
-$('resetBtn').onclick=()=>{
-  if(!confirm('모든 추첨 진행 상황과 기록을 초기화할까요?'))return;
+/* 키보드 편의 기능 */
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if ($('overlay').classList.contains('show')) closeResult();
+    if ($('historyModal').classList.contains('show')) $('historyModal').classList.remove('show');
+  } else if (e.key === 'Enter' && $('overlay').classList.contains('show')) {
+    e.preventDefault();
+    closeResult();
+  }
+});
+
+/* 전체 초기화 */
+$('resetBtn').addEventListener('click', () => {
+  if (!confirm('모든 추첨 진행 상황과 기록을 초기화할까요?')) return;
   createBoard();
-};
+});
 
 /* 최초 실행 */
-if(!load()){
+if (!load()) {
   createBoard();
-}else{
+} else {
   renderAll();
 }
 </script>
